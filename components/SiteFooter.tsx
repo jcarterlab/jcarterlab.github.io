@@ -15,7 +15,8 @@ export default function SiteFooter() {
           <li><a href={`mailto:${SITE.email}`}>Email</a></li>
           <li><a href={SITE.github} rel="me">GitHub</a></li>
           <li><a href={SITE.linkedin} rel="me">LinkedIn</a></li>
-          <li><a href="/feed.xml">RSS</a></li>
+          {/* No RSS link: few visitors use feed readers, and the ones who
+              do find /feed.xml from the <link> tag in every page's head. */}
         </ul>
       </div>
     </footer>

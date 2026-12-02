@@ -1,11 +1,12 @@
 import EntryCard from "@/components/EntryCard";
 import SectionIcon from "@/components/SectionIcon";
 import { getCaseStudies } from "@/lib/content/files";
+import { alternatesFor } from "@/lib/site";
 
 export const metadata = {
   title: "Case studies",
   description: "Long-form write-ups of projects by Jack P. Carter: the problem, what I did and how it turned out.",
-  alternates: { canonical: "/work/" },
+  alternates: alternatesFor("/work/"),
 };
 
 export default function WorkIndex() {

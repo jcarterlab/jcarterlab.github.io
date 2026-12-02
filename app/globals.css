@@ -1,32 +1,36 @@
 /* All colours, sizes and timings live here as variables: reuse them
    rather than writing one-off values in rules. */
 :root {
-  --bg: #0f172a;
-  --surface: #1e293b;
-  --surface-2: #334155;
-  --paper: #f2ece0;
-  --ink-soft: #a6a395;
+  /* Warm paper with near-black ink and one brick red ("Brick and
+     clay"). */
+  --bg: #f1e8d8;          /* page: warm paper */
+  --surface: #faf4ea;     /* cards, pop-ups: a lighter sheet on it */
+  --surface-2: #e6dac5;   /* raised bits, scrollbar thumbs */
+  --ink: #1f1c18;         /* content text: warm near-black */
+  --ink-soft: #6b645a;    /* metadata, explanations, dates */
 
-  --blue-1: #a9d8ff;
-  --blue-2: #83c7f7;
-  --blue-3: #6faeeb;
-  --gradient-blue: linear-gradient(135deg, #a9d8ff 0%, #83c7f7 45%, #6faeeb 100%);
-  --accent-ink: #15171a;
+  --accent: #9a3b2a;      /* brick: links, focus rings, the main button */
+  --accent-deep: #7a2c1f; /* the accent on hover */
+  --on-accent: #faf4ea;   /* text on the accent */
 
-  --line: rgba(242, 236, 224, 0.14);
-  --line-soft: rgba(242, 236, 224, 0.08);
-  --row-band: color-mix(in srgb, var(--paper) 2%, transparent);
+  --line: rgba(31, 28, 24, 0.13);
+  --line-soft: rgba(31, 28, 24, 0.08);
+  --row-band: color-mix(in srgb, var(--ink) 3%, transparent);
 
-  --alert: #c22d44;
-  --success: #4fbf80;
+  --alert: #b3261e;
+  --success: #2f7d4f;
+
+  /* What the page dims to behind pop-ups and the enlarged photos (the
+     ink, as RGB channels so each use can set its own opacity). */
+  --dim: 31 28 24;
 
   /* One muted tint per section, for its icon, eyebrow and tag chips. */
-  --tint-about: var(--blue-2);
-  --tint-work: #ae97d8;
-  --tint-blog: #8eb172;
+  --tint-about: var(--accent);
+  --tint-work: #5b4a8a;   /* plum */
+  --tint-blog: #4a6b35;   /* moss */
 
   --radius: 15px;
-  --shadow-card: 0 30px 70px -30px rgba(0, 0, 0, 0.55);
+  --shadow-card: 0 24px 50px -30px rgba(60, 40, 20, 0.3);
 
   --font-display: var(--font-fraunces), Georgia, serif;
   --font-body: var(--font-plex-sans), system-ui, sans-serif;
@@ -42,7 +46,7 @@
   --gutter: 56px;
   --measure: 68ch;
 
-  color-scheme: dark;
+  color-scheme: light;
 }
 
 @media (max-width: 640px) {
@@ -64,7 +68,7 @@ body {
   min-height: 100vh;
   display: flex;
   flex-direction: column;
-  color: var(--paper);
+  color: var(--ink);
   font-family: var(--font-body);
   font-size: 17px;
   line-height: 1.6;
@@ -72,16 +76,9 @@ body {
   -moz-osx-font-smoothing: grayscale;
 }
 
-/* A soft, uneven light fixed to the window, so it stays put as the page
-   scrolls. The header shares it, fixed the same way, so the two line up
-   seamlessly behind the header's blur. */
-body, header.site {
-  background:
-    radial-gradient(60% 70% at 85% 30%, rgba(111, 174, 235, 0.13), transparent 70%),
-    radial-gradient(40% 50% at 10% 0%, rgba(142, 177, 114, 0.06), transparent 70%),
-    var(--bg);
-  background-attachment: fixed;
-}
+/* Plain paper. The header is the same solid colour, so nothing
+   scrolling under it shows through and only its divider marks it. */
+body, header.site { background: var(--bg); }
 
 main { flex: 1; }
 
@@ -90,7 +87,7 @@ img { max-width: 100%; height: auto; display: block; }
 a { color: inherit; }
 
 :focus-visible {
-  outline: 2px solid var(--blue-2);
+  outline: 2px solid var(--accent);
   outline-offset: 3px;
   border-radius: 4px;
 }
@@ -128,7 +125,7 @@ h2 {
   padding: 10px 16px;
   border-radius: var(--radius);
   background: var(--surface);
-  color: var(--paper);
+  color: var(--ink);
 }
 .skip-link:focus { top: 12px; }
 
@@ -141,14 +138,6 @@ header.site {
   border-bottom: 1px solid var(--line-soft);
 }
 
-/* Translucent with a light blur: the fixed background above makes it
-   match the page exactly, so this only shows over scrolled content. */
-@supports (backdrop-filter: blur(1px)) {
-  header.site {
-    background: color-mix(in srgb, var(--bg) 78%, transparent);
-    backdrop-filter: blur(12px);
-  }
-}
 
 header.site .bar {
   display: flex;
@@ -181,10 +170,10 @@ header.site .bar {
   transition: color var(--quick) var(--motion-easing), background var(--quick) var(--motion-easing);
 }
 
-.site-nav a:hover { color: var(--paper); }
+.site-nav a:hover { color: var(--ink); }
 
 .site-nav a[aria-current="page"] {
-  color: var(--paper);
+  color: var(--ink);
   background: var(--row-band);
   box-shadow: inset 0 0 0 1px var(--line-soft);
 }
@@ -229,7 +218,7 @@ footer.site a {
   text-decoration: none;
   transition: color var(--quick) var(--motion-easing);
 }
-footer.site a:hover { color: var(--paper); }
+footer.site a:hover { color: var(--ink); }
 
 /* ---------- Shared pieces ---------- */
 
@@ -322,10 +311,10 @@ footer.site a:hover { color: var(--paper); }
   transition: filter var(--quick) var(--motion-easing), border-color var(--quick) var(--motion-easing);
 }
 .button.small { height: 40px; padding: 0 18px; }
-.button.primary { background: var(--gradient-blue); color: var(--accent-ink); }
+.button.primary { background: var(--accent); color: var(--on-accent); }
 .button.primary:hover { filter: brightness(1.06); }
-.button.quiet { background: transparent; color: var(--paper); border-color: var(--line); }
-.button.quiet:hover { border-color: var(--blue-3); }
+.button.quiet { background: transparent; color: var(--ink); border-color: var(--line); }
+.button.quiet:hover { border-color: var(--accent); }
 
 .empty { color: var(--ink-soft); }
 
@@ -355,7 +344,7 @@ footer.site a:hover { color: var(--paper); }
   gap: 10px;
   transition: border-color var(--quick) var(--motion-easing);
 }
-.entry-card:hover { border-color: color-mix(in srgb, var(--paper) 26%, transparent); }
+.entry-card:hover { border-color: color-mix(in srgb, var(--ink) 26%, transparent); }
 
 .entry-card :is(h2, h3) {
   margin: 0;
@@ -398,7 +387,7 @@ footer.site a:hover { color: var(--paper); }
   text-decoration: none;
   transition: color var(--quick) var(--motion-easing), border-color var(--quick) var(--motion-easing);
 }
-.tag-filter a:hover { color: var(--paper); border-color: var(--tint-blog); }
+.tag-filter a:hover { color: var(--ink); border-color: var(--tint-blog); }
 .tag-filter a[aria-current="true"] { color: var(--tint-blog); border-color: var(--tint-blog); }
 
 /* ---------- Articles ---------- */
@@ -415,8 +404,8 @@ footer.site a:hover { color: var(--paper); }
   font-size: 0.88rem;
 }
 .breadcrumb a { text-decoration: none; }
-.breadcrumb a:hover { color: var(--paper); }
-.breadcrumb [aria-current="page"] { color: var(--paper); }
+.breadcrumb a:hover { color: var(--ink); }
+.breadcrumb [aria-current="page"] { color: var(--ink); }
 .breadcrumb svg { width: 14px; height: 14px; opacity: 0.6; }
 
 .article-head { padding: 56px 0 32px; max-width: var(--measure); }
@@ -454,7 +443,7 @@ footer.site a:hover { color: var(--paper); }
   text-underline-offset: 3px;
   transition: text-decoration-color var(--quick) var(--motion-easing), color var(--quick) var(--motion-easing);
 }
-.prose a:hover { color: var(--blue-1); text-decoration-color: var(--blue-2); }
+.prose a:hover { color: var(--accent-deep); text-decoration-color: var(--accent); }
 .prose img { border-radius: var(--radius); margin: 1.6em 0; }
 .prose blockquote {
   margin-left: 0;
@@ -484,7 +473,7 @@ footer.site a:hover { color: var(--paper); }
 .prose hr { border: 0; border-top: 1px solid var(--line); margin: 2.4em 0; }
 
 /* Footnote references from remark-gfm. */
-.prose sup a { text-decoration: none; color: var(--blue-2); }
+.prose sup a { text-decoration: none; color: var(--accent); }
 .prose section[data-footnotes] { margin-top: 3em; font-size: 0.9rem; color: var(--ink-soft); }
 .prose section[data-footnotes] h2 { font-size: 1rem; }
 
@@ -498,7 +487,7 @@ footer.site a:hover { color: var(--paper); }
   margin-bottom: 24px;
 }
 .home-section .section-top a { color: var(--ink-soft); text-decoration: none; font-weight: 500; }
-.home-section .section-top a:hover { color: var(--paper); }
+.home-section .section-top a:hover { color: var(--ink); }
 
 /* ---------- Home hero (a first version; mockups to follow) ---------- */
 
@@ -598,7 +587,7 @@ footer.site a:hover { color: var(--paper); }
   font-size: clamp(2.2rem, 3.6vw, 3rem);
   line-height: 1;
   letter-spacing: -0.02em;
-  background: var(--gradient-blue);
+  background: var(--accent);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -634,7 +623,7 @@ footer.site a:hover { color: var(--paper); }
   cursor: pointer;
   transition: color var(--quick) var(--motion-easing);
 }
-.link-button:hover { color: var(--paper); }
+.link-button:hover { color: var(--ink); }
 
 .admin-notice {
   margin: 0 0 24px;
@@ -642,7 +631,7 @@ footer.site a:hover { color: var(--paper); }
   border: 1px solid var(--line);
   border-radius: var(--radius);
   background: var(--row-band);
-  color: var(--paper);
+  color: var(--ink);
 }
 
 .admin-sections { display: grid; gap: 24px; }
@@ -675,13 +664,13 @@ footer.site a:hover { color: var(--paper); }
   border: 0;
   border-radius: 10px;
   background: transparent;
-  color: var(--paper);
+  color: var(--ink);
   font: inherit;
   text-align: left;
   cursor: pointer;
   transition: background var(--quick) var(--motion-easing);
 }
-.admin-rows li .admin-row:hover { background: color-mix(in srgb, var(--paper) 5%, transparent); }
+.admin-rows li .admin-row:hover { background: color-mix(in srgb, var(--ink) 5%, transparent); }
 .admin-row-title { font-weight: 500; }
 .admin-row-meta { color: var(--ink-soft); font-size: 0.85rem; white-space: nowrap; }
 .draft-chip {
@@ -697,9 +686,9 @@ footer.site a:hover { color: var(--paper); }
   color: var(--ink-soft);
   font-size: 0.95rem;
 }
-.admin-help summary { cursor: pointer; color: var(--paper); font-weight: 500; }
+.admin-help summary { cursor: pointer; color: var(--ink); font-weight: 500; }
 .admin-help li { margin: 6px 0; }
-.admin-help a { color: var(--blue-2); }
+.admin-help a { color: var(--accent); }
 .admin-help code {
   padding: 1px 6px;
   border-radius: 6px;
@@ -712,7 +701,7 @@ footer.site a:hover { color: var(--paper); }
 .field { display: grid; gap: 6px; min-width: 0; }
 .field-label { font-weight: 500; font-size: 0.92rem; }
 .field-help { color: var(--ink-soft); font-size: 0.82rem; }
-.field-error { margin: 0; color: #f08a9a; font-size: 0.85rem; }
+.field-error { margin: 0; color: var(--alert); font-size: 0.85rem; }
 
 .field input[type="text"],
 .field input[type="password"],
@@ -724,13 +713,13 @@ footer.site a:hover { color: var(--paper); }
   border: 1px solid var(--line);
   border-radius: var(--radius);
   background: var(--bg);
-  color: var(--paper);
+  color: var(--ink);
   font: inherit;
   font-size: 0.97rem;
   transition: border-color var(--quick) var(--motion-easing);
 }
-.field input:hover, .field textarea:hover, .markdown-area:hover { border-color: color-mix(in srgb, var(--paper) 26%, transparent); }
-.field input:focus-visible, .field textarea:focus-visible, .markdown-area:focus-visible { outline-offset: 1px; border-color: var(--blue-3); }
+.field input:hover, .field textarea:hover, .markdown-area:hover { border-color: color-mix(in srgb, var(--ink) 26%, transparent); }
+.field input:focus-visible, .field textarea:focus-visible, .markdown-area:focus-visible { outline-offset: 1px; border-color: var(--accent); }
 .field input[readonly] { color: var(--ink-soft); }
 .field.has-error input, .field.has-error textarea { border-color: var(--alert); }
 .field textarea { resize: vertical; }
@@ -742,7 +731,7 @@ footer.site a:hover { color: var(--paper); }
 }
 
 .check { display: flex; align-items: center; gap: 10px; cursor: pointer; }
-.check input { width: 18px; height: 18px; accent-color: var(--blue-2); }
+.check input { width: 18px; height: 18px; accent-color: var(--accent); }
 
 .editor-form { display: grid; gap: 16px; }
 .editor-fields { display: grid; gap: 20px; }
@@ -771,7 +760,7 @@ footer.site a:hover { color: var(--paper); }
   font-size: 0.85rem;
   cursor: pointer;
 }
-.mode-switch button[aria-pressed="true"] { background: var(--surface-2); color: var(--paper); }
+.mode-switch button[aria-pressed="true"] { background: var(--surface-2); color: var(--ink); }
 .mode-switch button:disabled { cursor: not-allowed; opacity: 0.5; }
 
 /* The rich text editor: the toolbar sticks under the site header while
@@ -781,7 +770,7 @@ footer.site a:hover { color: var(--paper); }
   border-radius: var(--radius);
   background: var(--surface);
 }
-.rich-editor:focus-within { border-color: var(--blue-3); }
+.rich-editor:focus-within { border-color: var(--accent); }
 .toolbar {
   position: sticky;
   top: 69px;
@@ -808,8 +797,8 @@ footer.site a:hover { color: var(--paper); }
   cursor: pointer;
   transition: color var(--quick) var(--motion-easing), background var(--quick) var(--motion-easing);
 }
-.tool:hover { color: var(--paper); background: var(--row-band); }
-.tool.is-active { color: var(--blue-1); border-color: var(--line); }
+.tool:hover { color: var(--ink); background: var(--row-band); }
+.tool.is-active { color: var(--accent-deep); border-color: var(--line); }
 .tool-gap { width: 1px; margin: 6px 4px; background: var(--line); }
 
 .editor-surface {
@@ -819,7 +808,7 @@ footer.site a:hover { color: var(--paper); }
   outline: none;
 }
 .editor-surface:focus-visible { outline: none; }
-.editor-surface img.ProseMirror-selectednode { outline: 2px solid var(--blue-2); }
+.editor-surface img.ProseMirror-selectednode { outline: 2px solid var(--accent); }
 .editor-surface p.is-editor-empty:first-child::before {
   content: attr(data-placeholder);
   float: left;
@@ -861,26 +850,26 @@ footer.site a:hover { color: var(--paper); }
 }
 .save-bar-status { display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: center; color: var(--ink-soft); font-size: 0.9rem; min-width: 0; flex: 1 1 260px; }
 .save-bar-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-left: auto; }
-.save-error { color: #f08a9a; }
-.button.is-saved { background: var(--success); color: var(--accent-ink); }
+.save-error { color: var(--alert); }
+.button.is-saved { background: var(--success); color: var(--on-accent); }
 .button:disabled { cursor: default; }
-.button.danger { background: var(--alert); color: var(--paper); }
+.button.danger { background: var(--alert); color: var(--ink); }
 .button.danger:hover { filter: brightness(1.08); }
-.button.danger-quiet:hover { border-color: var(--alert); color: #f08a9a; }
+.button.danger-quiet:hover { border-color: var(--alert); color: var(--alert); }
 
 .deploy-status { margin: 0; }
-.deploy-status a { color: var(--blue-2); }
+.deploy-status a { color: var(--accent); }
 .deploy-status.is-live { color: var(--success); }
 
 /* The one allowed attention effect: a soft shimmer on something being
    saved or loaded. */
 .shimmer {
-  background-image: linear-gradient(100deg, transparent 30%, rgba(242, 236, 224, 0.12) 50%, transparent 70%);
+  background-image: linear-gradient(100deg, transparent 30%, rgba(255, 255, 255, 0.7) 50%, transparent 70%);
   background-size: 250% 100%;
   animation: shimmer 1.6s linear infinite;
 }
 .button.primary.shimmer {
-  background-image: linear-gradient(100deg, transparent 30%, rgba(255, 255, 255, 0.35) 50%, transparent 70%), var(--gradient-blue);
+  background-image: linear-gradient(100deg, transparent 30%, rgba(255, 255, 255, 0.25) 50%, transparent 70%), var(--accent);
   background-size: 250% 100%, 100% 100%;
 }
 @keyframes shimmer {
@@ -896,7 +885,7 @@ footer.site a:hover { color: var(--paper); }
   display: grid;
   place-items: center;
   padding: 16px;
-  background: rgb(5 8 15 / 0.65);
+  background: rgb(var(--dim) / 0.65);
   animation: fade-in var(--quick) var(--motion-easing);
 }
 .popup {
@@ -922,3 +911,115 @@ footer.site a:hover { color: var(--paper); }
 .popup-actions { display: flex; justify-content: flex-end; gap: 10px; }
 .alt-preview { max-height: 160px; width: auto; border-radius: 10px; border: 1px solid var(--line); }
 @keyframes fade-in { from { opacity: 0; } }
+
+/* ---------- Travel photos (bottom of the About page) ---------- */
+
+/* The story on the left, the mosaic beside it; stacked on narrower
+   screens. The story stays in view while the mosaic scrolls past. */
+.travel {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr);
+  gap: 32px 48px;
+  align-items: start;
+  padding-top: 56px;
+  border-top: 1px solid var(--line-soft);
+}
+.travel-story { position: sticky; top: 100px; }
+.travel-story h2 { margin-bottom: 16px; }
+.travel-text { color: var(--ink-soft); text-wrap: pretty; }
+.travel-text p { margin: 0 0 1em; }
+
+@media (max-width: 860px) {
+  .travel { grid-template-columns: 1fr; }
+  .travel-story { position: static; }
+}
+
+/* A mosaic that keeps each photo's shape: columns filled top to
+   bottom. */
+.travel-mosaic {
+  columns: 3;
+  column-gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.travel-mosaic li { break-inside: avoid; margin-bottom: 12px; }
+@media (max-width: 560px) {
+  .travel-mosaic { columns: 2; column-gap: 10px; }
+  .travel-mosaic li { margin-bottom: 10px; }
+}
+
+.travel-tile {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: var(--surface);
+  cursor: zoom-in;
+  transition: border-color var(--quick) var(--motion-easing);
+}
+.travel-tile:hover { border-color: var(--accent); }
+.travel-tile img {
+  width: 100%;
+  height: auto;
+  transition: transform var(--motion-duration) var(--motion-easing);
+}
+.travel-tile:hover img { transform: scale(1.03); }
+
+/* The enlarged photo: the page dims behind it as for anything clicked
+   open (0.5), a little more here so the photo stands out. */
+.lightbox-dim {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  place-items: center;
+  padding: 72px 16px 24px;
+  background: rgb(var(--dim) / 0.88);
+  animation: fade-in var(--quick) var(--motion-easing);
+}
+.lightbox {
+  margin: 0;
+  max-width: min(1100px, 100%);
+}
+.lightbox img {
+  width: auto;
+  max-width: 100%;
+  max-height: calc(100vh - 170px);
+  margin: 0 auto;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-card);
+}
+.lightbox figcaption {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 4px 16px;
+  margin-top: 12px;
+  /* Paper-coloured: the caption sits on the dark dimmed page. */
+  color: var(--bg);
+}
+.lightbox-count { color: color-mix(in srgb, var(--bg) 70%, transparent); font-size: 0.88rem; }
+.lightbox-controls {
+  position: fixed;
+  top: 16px;
+  right: 16px;
+  display: flex;
+  gap: 8px;
+}
+.lightbox-button {
+  width: 41px;
+  height: 41px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--ink-soft);
+  font: inherit;
+  font-size: 1.3rem;
+  line-height: 1;
+  cursor: pointer;
+  transition: color var(--quick) var(--motion-easing), border-color var(--quick) var(--motion-easing);
+}
+.lightbox-button:hover { color: var(--ink); border-color: var(--accent); }

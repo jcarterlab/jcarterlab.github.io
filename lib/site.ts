@@ -32,3 +32,11 @@ export const REPO = {
 export function absoluteUrl(path: string): string {
   return new URL(path, SITE.url).toString();
 }
+
+// A page's canonical address plus the tag that points feed readers at
+// the blog's RSS feed. Next replaces the layout's `alternates` with a
+// page's own rather than merging them, so every page that sets a
+// canonical address has to name the feed again or lose the tag.
+export function alternatesFor(path: string) {
+  return { canonical: path, types: { "application/rss+xml": "/feed.xml" } };
+}

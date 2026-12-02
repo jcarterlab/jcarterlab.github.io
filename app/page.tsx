@@ -2,12 +2,13 @@ import Link from "next/link";
 import EntryCard from "@/components/EntryCard";
 import JsonLd from "@/components/JsonLd";
 import SectionIcon from "@/components/SectionIcon";
-import { getAbout, getCaseStudies, getPosts } from "@/lib/content/files";
+import TravelGallery from "@/components/TravelGallery";
+import { getAbout, getCaseStudies, getPosts, getTravel } from "@/lib/content/files";
 import { markdownToHtml } from "@/lib/markdown";
-import { SITE } from "@/lib/site";
+import { SITE, alternatesFor } from "@/lib/site";
 
 export const metadata = {
-  alternates: { canonical: "/" },
+  alternates: alternatesFor("/"),
 };
 
 const LATEST = 3;
@@ -19,6 +20,7 @@ export default function HomePage() {
   const about = getAbout();
   const studies = getCaseStudies().slice(0, LATEST);
   const posts = getPosts().slice(0, LATEST);
+  const travel = getTravel();
 
   return (
     <div className="wrap">
@@ -109,6 +111,18 @@ export default function HomePage() {
           <p className="empty">Posts will appear here once one is published.</p>
         )}
       </section>
+
+      {/* Last on purpose: background about me, not the main thing. */}
+      {travel && (
+        <section className="home-section travel reveal" aria-labelledby="travel-title">
+          <div className="travel-story">
+            <p className="eyebrow about">Before tech</p>
+            <h2 id="travel-title">{travel.title}</h2>
+            <div className="travel-text" dangerouslySetInnerHTML={{ __html: markdownToHtml(travel.body) }} />
+          </div>
+          <TravelGallery photos={travel.photos} />
+        </section>
+      )}
     </div>
   );
 }

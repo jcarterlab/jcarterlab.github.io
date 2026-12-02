@@ -1,6 +1,13 @@
 import matter from "gray-matter";
 import type { ZodError } from "zod";
-import { blogSchema, workSchema, type BlogFrontmatter, type WorkFrontmatter } from "./schema";
+import {
+  blogSchema,
+  travelSchema,
+  workSchema,
+  type BlogFrontmatter,
+  type TravelFrontmatter,
+  type WorkFrontmatter,
+} from "./schema";
 
 // The parsing, sorting and filtering behind both sections, kept free of
 // the file system so it can be tested on strings (files.ts reads disk).
@@ -85,6 +92,15 @@ export function parseEntry(section: SectionKey, fileName: string, source: string
     body,
     readingMinutes: readingMinutes(body),
   } as Entry;
+}
+
+// The travel section (content/travel.md), checked like everything else
+// so a missing caption or a mistyped photo path fails the build.
+export function parseTravel(source: string): TravelFrontmatter & { body: string } {
+  const { data, content } = matter(source);
+  const result = travelSchema.safeParse(data);
+  if (!result.success) throw new Error(describeIssues("content/travel.md", result.error, data));
+  return { ...result.data, body: content.trim() };
 }
 
 // Newest first; on the same day, by title, so the order never shuffles

@@ -17,7 +17,9 @@ Then open http://localhost:3000. Drafts show locally and nowhere else.
 ## Writing
 
 Each case study is a Markdown file in `content/work/`, each post one in
-`content/blog/`, and the About text is `content/about.md`. Images go in
+`content/blog/`, and the About text is `content/about.md`. The travel
+story and photos at the bottom of the About page are in
+`content/travel.md` (photos in `public/media/travel/`). Images go in
 `public/media/` and are referenced as `/media/<file>`. The file name is
 the page's address (`content/blog/my-post.md` → `/blog/my-post/`).
 

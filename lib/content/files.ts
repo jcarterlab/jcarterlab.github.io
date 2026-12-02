@@ -1,8 +1,10 @@
 import fs from "node:fs";
 import path from "node:path";
 import matter from "gray-matter";
+import { jpegSize } from "./image-size";
 import {
   parseEntry,
+  parseTravel,
   sortNewestFirst,
   visible,
   type BlogEntry,
@@ -43,6 +45,23 @@ export function getPost(slug: string): BlogEntry | undefined {
 
 export function getCaseStudy(slug: string): WorkEntry | undefined {
   return getCaseStudies().find((study) => study.slug === slug);
+}
+
+// The travel photos and story at the bottom of the About page, or
+// undefined if content/travel.md has been removed.
+export function getTravel() {
+  const file = path.join(CONTENT_DIR, "travel.md");
+  if (!fs.existsSync(file)) return undefined;
+  const travel = parseTravel(fs.readFileSync(file, "utf8"));
+
+  const photos = travel.photos.map((photo) => {
+    const onDisk = path.join(process.cwd(), "public", photo.src);
+    // A photo listed but not in public/media would show as broken on the
+    // live site; better to stop the build and say which.
+    if (!fs.existsSync(onDisk)) throw new Error(`content/travel.md lists ${photo.src}, but there's no such file in public/.`);
+    return { ...photo, ...jpegSize(fs.readFileSync(onDisk)) };
+  });
+  return { ...travel, photos };
 }
 
 // The About page's body (content/about.md). Its frontmatter is optional

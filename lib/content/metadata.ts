@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import type { Entry } from "./entries";
 import { SECTIONS } from "./entries";
+import { alternatesFor } from "../site";
 
 // The <title>, description, canonical address and Open Graph tags for
 // one case study or post, so both sections describe themselves the same
@@ -11,7 +12,7 @@ export function entryMetadata(entry: Entry): Metadata {
   return {
     title: entry.title,
     description: entry.summary,
-    alternates: { canonical: path },
+    alternates: alternatesFor(path),
     openGraph: {
       type: "article",
       title: entry.title,

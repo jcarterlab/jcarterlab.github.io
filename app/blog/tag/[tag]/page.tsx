@@ -2,6 +2,7 @@ import { notFound } from "next/navigation";
 import BlogIndex from "@/components/BlogIndex";
 import { tagCounts, tagSlug } from "@/lib/content/entries";
 import { getPosts } from "@/lib/content/files";
+import { alternatesFor } from "@/lib/site";
 
 type Props = { params: { tag: string } };
 
@@ -20,7 +21,7 @@ export function generateMetadata({ params }: Props) {
   const tag = tagFor(params.tag);
   return {
     title: `Posts tagged “${tag ?? params.tag}”`,
-    alternates: { canonical: `/blog/tag/${params.tag}/` },
+    alternates: alternatesFor(`/blog/tag/${params.tag}/`),
   };
 }
 

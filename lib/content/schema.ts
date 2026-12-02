@@ -62,5 +62,28 @@ export const workSchema = z
     path: ["figure"],
   });
 
+// The travel photos at the bottom of the About page (content/travel.md):
+// a heading, the photos in order with their captions, and a short story
+// as the body. Every photo needs a caption: it's also the alt text.
+export const travelSchema = z
+  .object({
+    title: z.string().trim().min(1, "can't be empty"),
+    photos: z
+      .array(
+        z
+          .object({
+            src: z
+              .string()
+              .trim()
+              .regex(/^\/media\/[^\s]+$/, "must be an image in /media/, e.g. /media/travel/photo.jpg"),
+            caption: z.string().trim().min(1, "can't be empty"),
+          })
+          .strict(),
+      )
+      .min(1, "needs at least one photo"),
+  })
+  .strict();
+
+export type TravelFrontmatter = z.infer<typeof travelSchema>;
 export type BlogFrontmatter = z.infer<typeof blogSchema>;
 export type WorkFrontmatter = z.infer<typeof workSchema>;

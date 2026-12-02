@@ -29,12 +29,15 @@ otherwise.
   without the token (it only has Contents permission).
 - **Domain:** `jcarterlab.github.io` for now; a custom domain may come
   later.
-- **Dark only.**
+- **Light only: "Brick and clay"** (chosen 2026-12-02 over several
+  dark and light rounds): warm paper, near-black ink, one brick red,
+  Fraunces headings. Different on purpose from ReceptionWiz's navy and
+  blue. The header is solid, the same colour as the page.
 - **Home hero:** option A: text on the left, round photo on the right,
   a green-dot "now building…" note under the buttons (`SITE.status`).
 - **Card:** option 2: cover image beside the text, filling the card's
   left side (stacked on phones), with the case study's `figure` large in
-  the blue gradient. Posts use the same card, text only.
+  the brick accent. Posts use the same card, text only.
 - The old static site is kept on branch `2026-12-02-pre-markdown`.
 
 ---
@@ -89,6 +92,9 @@ content/
   work/<slug>.md      case studies
   blog/<slug>.md      blog posts
   about.md            the About page's body
+  travel.md           "The long way round": the travel story and photos
+                      (title, photos: [{src, caption}]) at the very
+                      bottom of the About page; not in the editor yet
 public/media/         images, referenced as /media/<file>
 ```
 
@@ -172,9 +178,9 @@ to the repository.
 
 ## 5. Look and feel
 
-Dark, calm, warm. A deep navy page, cream text, one soft blue accent,
-generous space, and a serif display face for headings. Quiet until you
-interact with it.
+Light, calm, warm. A warm paper page, near-black ink, one brick-red
+accent, generous space, and a serif display face for headings. Quiet
+until you interact with it.
 
 ### Colours
 
@@ -183,51 +189,40 @@ hex values in rules.
 
 ```css
 :root {
-  --bg: #0f172a;          /* page: deep navy */
-  --surface: #1e293b;     /* cards, pop-ups */
-  --surface-2: #334155;   /* raised bits, scrollbar thumbs */
-  --paper: #f2ece0;       /* content text: warm cream, never pure white */
-  --ink-soft: #a6a395;    /* metadata, explanations, dates */
+  --bg: #f1e8d8;          /* page: warm paper */
+  --surface: #faf4ea;     /* cards, pop-ups: a lighter sheet on it */
+  --surface-2: #e6dac5;   /* raised bits, scrollbar thumbs */
+  --ink: #1f1c18;         /* content text: warm near-black */
+  --ink-soft: #6b645a;    /* metadata, explanations, dates */
 
-  --blue-1: #a9d8ff;
-  --blue-2: #83c7f7;      /* the accent: links, focus rings, eyebrows */
-  --blue-3: #6faeeb;
-  --gradient-blue: linear-gradient(135deg, #a9d8ff 0%, #83c7f7 45%, #6faeeb 100%);
-  --accent-ink: #15171a;  /* text on the blue gradient */
+  --accent: #9a3b2a;      /* brick: links, focus rings, the main button */
+  --accent-deep: #7a2c1f; /* the accent on hover */
+  --on-accent: #faf4ea;   /* text on the accent */
 
-  --line: rgba(242, 236, 224, 0.14);      /* card borders, dividers */
-  --line-soft: rgba(242, 236, 224, 0.08); /* the header's bottom edge */
-  --row-band: color-mix(in srgb, var(--paper) 2%, transparent);
+  --line: rgba(31, 28, 24, 0.13);      /* card borders, dividers */
+  --line-soft: rgba(31, 28, 24, 0.08); /* the header's bottom edge */
+  --row-band: color-mix(in srgb, var(--ink) 3%, transparent);
 
-  --alert: #c22d44;       /* errors, destructive actions */
-  --success: #4fbf80;     /* "Saved" */
+  --alert: #b3261e;       /* errors, destructive actions */
+  --success: #2f7d4f;     /* "Saved" */
+  --dim: 31 28 24;        /* behind pop-ups: rgb(var(--dim) / 0.5) */
 
   /* One muted tint per section, for its icon, eyebrow and tag chips. */
-  --tint-about: var(--blue-2);
-  --tint-work: #ae97d8;   /* lavender */
-  --tint-blog: #8eb172;   /* moss */
+  --tint-about: var(--accent);
+  --tint-work: #5b4a8a;   /* plum */
+  --tint-blog: #4a6b35;   /* moss */
 }
 ```
 
-- Text hierarchy: cream for content, soft grey for metadata; secondary
+- Text hierarchy: ink for content, soft grey for metadata; secondary
   detail goes **smaller and greyer**, not into a new colour.
 - Section tints are muted and used sparingly (an icon, an eyebrow
   label, an outlined chip): never as large fills.
-- Gradient blue is for the one main action in a view (the primary
+- The brick accent is for the one main action in a view (the primary
   button) and the occasional big number. Everything else is quiet.
-- The page background has a soft, uneven light fixed to the window,
-  so it stays put as the page scrolls; cards stay one even colour on
-  top of it. The header has the same background, fixed the same way:
-
-```css
-body, header.site {
-  background:
-    radial-gradient(60% 70% at 85% 30%, rgba(111, 174, 235, 0.13), transparent 70%),
-    radial-gradient(40% 50% at 10% 0%, rgba(142, 177, 114, 0.06), transparent 70%),
-    var(--bg);
-  background-attachment: fixed;
-}
-```
+- The page is plain paper, no gradients; cards are a lighter sheet with
+  a soft warm shadow. The header is solid, the same colour as the page,
+  so nothing shows through it and only its divider marks it.
 
 ### Type
 
@@ -242,7 +237,7 @@ body, header.site {
   - section `h2`: `clamp(1.8rem, 3.2vw, 2.5rem)`, line-height 1.12
   - article body `h2`: 1.4rem; `h3`: 1.05rem, weight 600, body font
   - big numbers: `clamp(3rem, 4.6vw, 4rem)`, letter-spacing -0.02em,
-    the blue gradient clipped to the text
+    in the brick accent
 - `text-wrap: balance` on headings, `text-wrap: pretty` on leads.
 - **Eyebrow labels** above section headings: 0.8rem, weight 600,
   uppercase, letter-spacing 0.08em, in the section's tint, with its
@@ -271,27 +266,28 @@ body, header.site {
   a 1px `--line-soft` bottom edge. Wordmark on the left; About, Case
   studies, Blog on the right; the current one marked quietly.
 - **Footer:** small and grey: © year (worked out, never typed), links to
-  email, GitHub, LinkedIn, RSS.
+  email, GitHub, LinkedIn. No RSS link: the feed is found through the
+  `<link rel="alternate">` tag in each page's head.
 - A quiet breadcrumb above an article ("Blog › Post title"), small and
-  grey, the current page in cream, a thin chevron between.
+  grey, the current page in ink, a thin chevron between.
 - Responsive: test at 375px, ≤640px, tablet, laptop, and very wide and
   very tall windows. No horizontal scroll at any width.
 
 ### Buttons, links and controls
 
 - **Primary button:** 48px tall (40px small), padding 0 24px, the
-  radius, weight 600, 0.95rem, dark ink on the blue gradient; hover
+  radius, weight 600, 0.95rem, paper-coloured text on the brick accent; hover
   brightens slightly (`filter: brightness(1.06)`).
-- **Quiet button:** transparent, cream text, `--line` border that turns
-  `--blue-3` on hover.
+- **Quiet button:** transparent, ink text, `--line` border that turns
+  `--accent` on hover.
 - **Icon buttons:** square 41px, icon only, with a `title` and an
   `aria-label`, muted until hover or focus. Add a word only when the
   icon alone isn't obvious.
-- **Focus:** a 2px `--blue-2` outline, offset 2–3px, on
+- **Focus:** a 2px `--accent` outline, offset 2–3px, on
   `:focus-visible` for every interactive element.
-- Links in articles: cream with a faint underline (`--line`) that turns
-  blue on hover.
-- **Icons:** thin line icons, 24px grid, 1.7 stroke, muted cream, drawn
+- Links in articles: ink with a faint underline (`--line`) that turns
+  brick on hover.
+- **Icons:** thin line icons, 24px grid, 1.7 stroke, muted ink, drawn
   as inline SVG paths in one `SectionIcon.tsx`-style component, one per
   section (e.g. a person / briefcase or folder / pen or notepad).
   Decorative ones are `aria-hidden`.
@@ -307,7 +303,7 @@ background, a bold title with a divider under it, opening 10px below
 what opened them. The page dims behind them, more the more deliberately
 they were opened: gently for what opens on hover (opacity 0.35), more
 for what was clicked open (0.5), most for a decision such as "Delete
-this post?" (0.65), over `rgb(5, 8, 15)`, fading in 150ms. Things that
+this post?" (0.65), over the ink (`--dim`), fading in 150ms. Things that
 open on hover wait 400ms first (so a passing pointer opens nothing);
 click or keyboard focus opens them at once. Single-message pop-ups are
 440px wide.
