@@ -1,0 +1,34 @@
+// Facts about the site and me, kept in one place so the header, footer,
+// meta tags, RSS feed and structured data never disagree.
+export const SITE = {
+  name: "Jack P. Carter",
+  // The headline title. Kept broad on purpose: AI is the specialism
+  // (the tagline), but clients looking for general development work
+  // should still see someone they can hire.
+  title: "Developer",
+  tagline: "AI tools, data pipelines and web apps for small businesses.",
+  // The small note under the hero's buttons, with a green dot: what I'm
+  // doing now. Leave empty ("") to hide it.
+  status: "Now building ReceptionWiz · open to freelance work",
+  description:
+    "Jack P. Carter is a freelance developer who builds AI tools, data pipelines and web apps for small businesses.",
+  url: "https://jcarterlab.github.io",
+  email: "jackpcarter.dev@gmail.com",
+  github: "https://github.com/jcarterlab",
+  linkedin: "https://www.linkedin.com/in/jack-p-carter-74b608148/",
+  locale: "en_GB",
+};
+
+// The repository the editor at /admin saves to. Every save is a commit
+// to this branch, which redeploys the site.
+export const REPO = {
+  owner: "jcarterlab",
+  name: "jcarterlab.github.io",
+  branch: "main",
+};
+
+// Turns a path on this site into a full address, for canonical links,
+// Open Graph tags, the sitemap and the feed, which all need one.
+export function absoluteUrl(path: string): string {
+  return new URL(path, SITE.url).toString();
+}

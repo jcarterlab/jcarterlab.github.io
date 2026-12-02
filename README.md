@@ -1,30 +1,45 @@
-# AI Engineering Portfolio
+# jcarterlab.github.io
 
-Personal website showcasing my work and development as an AI engineer.
+My personal site: who I am as a freelance developer, case studies of my
+work, and a blog. Built with Next.js and React as a static site, with
+the content as Markdown files in this repository, and hosted on GitHub
+Pages.
 
-## Overview
+## Running it locally
 
-A personal portfolio and blog documenting projects, experiments and insights focused on **LLM-powered applications and evals**.
+```powershell
+npm install
+npm run dev
+```
 
-The site is designed to showcase not only finished projects, but also the thinking, experimentation and technical decisions behind them.
+Then open http://localhost:3000. Drafts show locally and nowhere else.
 
-## Features
+## Writing
 
-* **🏠 Homepage** — A landing page with links to the about and blog pages.
-* **🙋 About** — Background, experience and technical interests.
-* **✍️ Blog** — Articles documenting projects, experiments and insights.
-* **📱 Responsive design** — Designed for both desktop and mobile. 
+Each case study is a Markdown file in `content/work/`, each post one in
+`content/blog/`, and the About text is `content/about.md`. Images go in
+`public/media/` and are referenced as `/media/<file>`. The file name is
+the page's address (`content/blog/my-post.md` → `/blog/my-post/`).
 
-## Tech Stack
+The frontmatter at the top of each file is checked when the site builds;
+a missing or misspelt field stops the build with a message naming the
+file. See `CLAUDE.md` §3 for the fields.
 
-**Frontend:** HTML · CSS · JavaScript
+Or use the editor at `/admin` (not linked from the site). Sign in once
+with a fine-grained GitHub token (the sign-in page explains how to make
+one); it's kept in that browser only. Each save is one commit to `main`,
+which redeploys the site, and the editor shows when it's live. New posts
+start as drafts: untick "Draft" to publish.
 
-## Purpose
+## Deploying
 
-The website serves as a living portfolio of my transition into AI engineering, with an emphasis on **building practical LLM-powered systems and evals**.
+Every push to `main` runs `.github/workflows/deploy.yml`: install, test,
+build, then publish `out/` to GitHub Pages. A change is live a minute or
+two later.
 
-Rather than presenting projects as isolated demonstrations, the blog provides context around the problems they address, the approaches explored and the lessons learned.
+## Checks
 
-## Development
-
-The site is developed alongside the projects and writing it showcases. Its structure and content will evolve as my work and technical interests develop.
+```powershell
+npx tsc --noEmit
+npm test
+```
