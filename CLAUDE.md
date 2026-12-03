@@ -87,7 +87,11 @@ otherwise.
   "Contact"), also one screen: my email in a wide card (option A of
   2026-12-03: the envelope on a brick tile like the logo; the address
   opens a mail app, a brick "Copy" button copies it, for people
-  without one: `components/CopyEmail.tsx`), then GitHub and LinkedIn as
+  without one: `components/CopyEmail.tsx`; the hero's "Get in touch"
+  scrolls down to it, `#contact`, rather than opening a mail app: to
+  the very bottom, footer included, on laptops 700px tall or more;
+  elsewhere just under the header, so no text is hidden), then
+  GitHub and LinkedIn as
   two smaller link cards (their marks in ink, `components/BrandMark.tsx`).
   Only the hero's "Developer" label has an icon; the others are plain
   (icons on every label diluted it). Phones keep three photo columns.
@@ -252,6 +256,7 @@ hex values in rules.
 
   --line: rgba(31, 28, 24, 0.13);      /* card borders, dividers */
   --line-soft: rgba(31, 28, 24, 0.08); /* the header's bottom edge */
+  --line-firm: rgba(31, 28, 24, 0.22); /* the contact cards' edge */
   --row-band: color-mix(in srgb, var(--ink) 3%, transparent);
 
   --alert: #b3261e;       /* errors, destructive actions */

@@ -25,4 +25,4 @@ photos:
     caption: On my honeymoon in Leticia, in the Colombian Amazon
 ---
 
-My passion for tech began in 2018 when I used Tableau to map the changing geography of Chinese innovation in my master's at King's College London. Curious about China's tech boom, I spent a year teaching English in Beijing before travelling the world as a freelance academic editor. This exposed me to the literature on tech, inspiring me to get my feet wet by building a Retool database app for an NGO in Turkey and a Power BI dashboard for a political risk consultancy in Colombia.
+My passion for tech began in 2018 when I used Tableau to map the changing geography of Chinese innovation as part of my master's at King's College London. Curious about China's apparent tech boom, I spent a year teaching English in Beijing before travelling the world as a freelance academic editor. Editing exposed me to an increasingly exciting literature on tech, inspiring me to build a Retool database app for an NGO in Turkey and a Power BI dashboard for a political risk consultancy in Colombia.

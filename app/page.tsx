@@ -45,7 +45,10 @@ export default function HomePage() {
           <h1>{SITE.tagline}</h1>
           <p className="lead">{SITE.intro}</p>
           <div className="hero-actions">
-            <a className="button primary" href={`mailto:${SITE.email}`}>
+            {/* Down to the contact section rather than a mailto link,
+                which does nothing for people without a mail app; there
+                the address can be copied or opened. */}
+            <a className="button primary" href="#contact">
               Get in touch
             </a>
             <Link className="button quiet" href="/work/">
@@ -92,7 +95,7 @@ export default function HomePage() {
           in full with a button that copies it (a mailto link does
           nothing on a computer without a mail app), on a brick tile
           like the logo; GitHub and LinkedIn are smaller cards below. */}
-      <section className="home-section contact reveal" aria-labelledby="contact-title">
+      <section id="contact" className="home-section contact reveal" aria-labelledby="contact-title">
         <p className="eyebrow about">Contact</p>
         <h2 id="contact-title">Let&apos;s Talk</h2>
         <p className="contact-text">Tell me what you&apos;re working on, and let&apos;s see how I can help.</p>

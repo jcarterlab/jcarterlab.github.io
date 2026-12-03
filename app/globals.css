@@ -16,6 +16,9 @@
 
   --line: rgba(31, 28, 24, 0.13);
   --line-soft: rgba(31, 28, 24, 0.08);
+  /* The contact cards' edge: their shade is close to the page's, so a
+     firmer line is what sets them apart. */
+  --line-firm: rgba(31, 28, 24, 0.22);
   --row-band: color-mix(in srgb, var(--ink) 3%, transparent);
 
   --alert: #b3261e;
@@ -69,6 +72,9 @@ html {
      main way to scroll; the thumb is darker than theirs so it can still
      be found on the page. Phones and Macs overlay their own instead. */
   scrollbar-color: color-mix(in srgb, var(--ink) 28%, var(--bg)) var(--bg);
+  /* "Get in touch" glides down to the contact section rather than
+     jumping (the same for the skip link). */
+  scroll-behavior: smooth;
 }
 
 body {
@@ -1047,6 +1053,10 @@ footer.site a:hover { color: var(--ink); }
    desktops, with its content centred; the footer's line comes exactly
    one screen after its divider. My email is the widest card, across the
    whole width, with GitHub and LinkedIn as two smaller cards below. */
+/* Reached from "Get in touch": on phones and tablets the section stops
+   just under the sticky header (69px), so its label and heading aren't
+   hidden behind it (laptops: see below). */
+#contact { scroll-margin-top: 69px; }
 .contact h2 { margin: 0; }
 .contact-text {
   margin: 0.6em 0 0;
@@ -1065,7 +1075,7 @@ footer.site a:hover { color: var(--ink); }
   gap: 20px;
   padding: 24px 28px;
   background: var(--surface-soft);
-  border: 1px solid var(--line);
+  border: 1px solid var(--line-firm);
   border-radius: var(--radius);
   box-shadow: var(--shadow-card);
   color: var(--ink);
@@ -1130,6 +1140,16 @@ a.contact-card:hover .contact-arrow { color: var(--accent); }
     padding: 48px 0;
   }
   main:has(.home-section.contact) + footer.site { margin-top: 0; }
+}
+/* On laptops the section is a full screen with its content centred, so
+   the page can scroll all the way to the end and show the footer too:
+   that moves the section 88px further up, which only its spare space
+   above the label absorbs once the window is 700px tall or more (at
+   650px the label went behind the header). A negative margin of a whole
+   screen asks for more than the page has, and the browser stops at the
+   bottom. */
+@media (min-width: 861px) and (min-height: 700px) {
+  #contact { scroll-margin-top: -100vh; }
 }
 /* Phones: the cards stack, and the copy button goes under the address. */
 @media (max-width: 640px) {
