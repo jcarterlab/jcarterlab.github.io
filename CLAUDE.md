@@ -260,7 +260,7 @@ hex values in rules.
 
   --line: rgba(31, 28, 24, 0.13);      /* card borders, dividers */
   --line-soft: rgba(31, 28, 24, 0.08); /* the header's bottom edge */
-  --line-firm: rgba(31, 28, 24, 0.22); /* the contact cards' edge */
+  --line-firm: rgba(31, 28, 24, 0.18); /* the contact cards' edge */
   --row-band: color-mix(in srgb, var(--ink) 3%, transparent);
 
   --alert: #b3261e;       /* errors, destructive actions */

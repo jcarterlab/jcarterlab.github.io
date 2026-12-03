@@ -18,7 +18,7 @@
   --line-soft: rgba(31, 28, 24, 0.08);
   /* The contact cards' edge: their shade is close to the page's, so a
      firmer line is what sets them apart. */
-  --line-firm: rgba(31, 28, 24, 0.22);
+  --line-firm: rgba(31, 28, 24, 0.18);
   --row-band: color-mix(in srgb, var(--ink) 3%, transparent);
 
   --alert: #b3261e;
