@@ -91,7 +91,7 @@ otherwise.
   scrolls down to it, `#contact`, rather than opening a mail app: to
   the very bottom, footer included, on laptops 700px tall or more;
   elsewhere just under the header, so no text is hidden), then
-  GitHub and LinkedIn as
+  LinkedIn and GitHub as
   two smaller link cards (their marks in ink, `components/BrandMark.tsx`).
   Only the hero's "Developer" label has an icon; the others are plain
   (icons on every label diluted it). Phones keep three photo columns.
@@ -324,7 +324,7 @@ hex values in rules.
   a 1px `--line-soft` bottom edge. Wordmark on the left; About, Case
   studies, Blog on the right; the current one marked quietly.
 - **Footer:** small and grey: © year (worked out, never typed), links to
-  email, GitHub, LinkedIn. No RSS link: the feed is found through the
+  email, LinkedIn, GitHub. No RSS link: the feed is found through the
   `<link rel="alternate">` tag in each page's head.
 - A quiet breadcrumb above an article ("Blog › Post title"), small and
   grey, the current page in ink, a thin chevron between.

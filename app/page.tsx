@@ -112,19 +112,22 @@ export default function HomePage() {
             </div>
             <CopyEmail email={SITE.email} />
           </div>
-          <a className="contact-card" href={SITE.github} rel="me">
-            <BrandMark name="github" className="contact-icon" />
-            <span className="contact-card-text">
-              <span className="contact-name">GitHub</span>
-              <span className="contact-note">{SITE.github.replace("https://github.com/", "")}</span>
-            </span>
-            <SectionIcon name="external" className="contact-arrow" />
-          </a>
+          {/* LinkedIn before GitHub: most visitors here are clients, who
+              check experience and get in touch there; GitHub is
+              supporting evidence. */}
           <a className="contact-card" href={SITE.linkedin} rel="me">
             <BrandMark name="linkedin" className="contact-icon" />
             <span className="contact-card-text">
               <span className="contact-name">LinkedIn</span>
               <span className="contact-note">{SITE.name}</span>
+            </span>
+            <SectionIcon name="external" className="contact-arrow" />
+          </a>
+          <a className="contact-card" href={SITE.github} rel="me">
+            <BrandMark name="github" className="contact-icon" />
+            <span className="contact-card-text">
+              <span className="contact-name">GitHub</span>
+              <span className="contact-note">{SITE.github.replace("https://github.com/", "")}</span>
             </span>
             <SectionIcon name="external" className="contact-arrow" />
           </a>
