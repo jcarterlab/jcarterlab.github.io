@@ -6,12 +6,14 @@ export const SITE = {
   // (the tagline), but clients looking for general development work
   // should still see someone they can hire.
   title: "Developer",
-  tagline: "AI tools, data pipelines and web apps for small businesses.",
-  // The small note under the hero's buttons, with a green dot: what I'm
+  tagline: "AI tools, web apps & data pipelines for any business.",
+  // The line under the tagline in the hero.
+  intro: "I build solutions that solve real business problems.",
+  // The small note under the hero's buttons, with a briefcase icon: what I'm
   // doing now. Leave empty ("") to hide it.
-  status: "Now building ReceptionWiz · open to freelance work",
+  status: "Open to freelance work",
   description:
-    "Jack P. Carter is a freelance developer who builds AI tools, data pipelines and web apps for small businesses.",
+    "Jack P. Carter is a freelance developer who builds AI tools, web apps and data pipelines for businesses of all sizes.",
   url: "https://jcarterlab.github.io",
   email: "jackpcarter.dev@gmail.com",
   github: "https://github.com/jcarterlab",

@@ -61,7 +61,14 @@
 
 *, *::before, *::after { box-sizing: border-box; }
 
-html { -webkit-text-size-adjust: 100%; }
+html {
+  -webkit-text-size-adjust: 100%;
+  /* The page's own scrollbar in the paper colours instead of the
+     browser's grey. Full width, unlike the thin inner ones, as it's the
+     main way to scroll; the thumb is darker than theirs so it can still
+     be found on the page. Phones and Macs overlay their own instead. */
+  scrollbar-color: color-mix(in srgb, var(--ink) 28%, var(--bg)) var(--bg);
+}
 
 body {
   margin: 0;
@@ -150,7 +157,7 @@ header.site .bar {
 .wordmark {
   font-family: var(--font-logo);
   font-weight: 700;
-  font-size: 1.1rem;
+  font-size: 1.2rem;
   text-decoration: none;
   white-space: nowrap;
 }
@@ -183,7 +190,7 @@ header.site .bar {
 /* Phones: the wordmark and three links only just fit side by side. */
 @media (max-width: 480px) {
   header.site .bar { gap: 8px; }
-  .wordmark { font-size: 1rem; }
+  .wordmark { font-size: 1.15rem; }
   .site-nav { gap: 0; }
   .site-nav a { padding: 8px 8px; font-size: 0.9rem; }
 }
@@ -241,7 +248,8 @@ footer.site a:hover { color: var(--ink); }
   max-width: 620px;
   margin: 16px 0 0;
   color: var(--ink-soft);
-  font-size: 1.15rem;
+  font-size: 1.35rem;
+  line-height: 1.5;
   text-wrap: pretty;
 }
 
@@ -477,27 +485,136 @@ footer.site a:hover { color: var(--ink); }
 .prose section[data-footnotes] { margin-top: 3em; font-size: 0.9rem; color: var(--ink-soft); }
 .prose section[data-footnotes] h2 { font-size: 1rem; }
 
-.home-section { margin-top: 80px; }
-.home-section .section-top {
+/* A faint line above every section after the hero, so each reads as
+   its own part of the page. */
+.home-section {
+  margin-top: 64px;
+  padding-top: 64px;
+  border-top: 1px solid var(--line-soft);
+}
+/* The About text is what most visitors read first: larger than an
+   article's body (24px at laptop width, the same as the hero's lead, rather than 17px) so it's
+   easy to take in at a glance. It
+   runs the full width of the hero's two columns, so the page reads as
+   one block; the larger size keeps those long lines followable. */
+.home-section.prose {
+  max-width: 1200px;
+  font-size: clamp(1.2rem, 1.67vw, 1.5rem);
+}
+/* Very wide monitors: centred like the hero, so the two line up. */
+@media (min-width: 1800px) {
+  .home-section.prose { margin-inline: auto; }
+}
+.home-section.prose h2 { font-size: clamp(1.8rem, 3.2vw, 2.5rem); }
+
+/* "What I do" fills a screen of its own on laptops and desktops, like
+   the hero: scrolled to, it sits centred under the header, with clear
+   space before "How I got into tech". Capped like the hero so very tall
+   monitors don't leave it floating. Phones keep the natural height. */
+@media (min-width: 861px) {
+  .home-section.about-first {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: min(calc(100svh - 69px), 1100px);
+    margin-top: 0;
+    padding: 48px 0;
+  }
+}
+/* The text sits in a wrapper (the logos follow it), so its heading isn't
+   the section's first child and needs its top margin taken off here. */
+.about-first > div > :first-child { margin-top: 0; }
+/* The "Experience" label: keep the label's own spacing rather than a
+   prose paragraph's. */
+.prose .eyebrow { margin: 0 0 12px; }
+
+/* The technologies under "What I do": each logo in its brand's colours
+   with the name beside it. Logo, gap and text are all sized in em from
+   one font size that follows the window width, so the whole row shrinks
+   together on smaller screens and only wraps once it would get too
+   small to read. At laptop width it just fills the text's width. */
+.tech-list {
   display: flex;
   flex-wrap: wrap;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 12px 24px;
-  margin-bottom: 24px;
+  gap: 0.8em 1.6em;
+  padding: 0;
+  list-style: none;
+  /* 22.5px at laptop width (1440px), where the row fills about 97% of
+     the text's width: a little short of full, so slightly wider font
+     rendering on another computer can't push the last logo onto a new
+     line. Down to 14.4px before it wraps. */
+  font-size: clamp(0.9rem, 1.5625vw, 1.40625rem);
 }
-.home-section .section-top a { color: var(--ink-soft); text-decoration: none; font-weight: 500; }
-.home-section .section-top a:hover { color: var(--ink); }
+/* Phones and narrow tablets: the row has to wrap anyway, so keep the
+   names at a comfortable reading size instead. */
+@media (max-width: 860px) {
+  .tech-list { font-size: 1rem; }
+}
+/* Beats .prose ul's spacing, whose bottom margin would sit the section
+   off-centre. The top margin adds to the last paragraph's own, giving
+   the row more room than the space between paragraphs, so it reads as
+   apart from the text. */
+.prose .tech-list { margin: 1.2em 0 0; }
+.tech-list li { display: flex; align-items: center; gap: 0.5em; }
+.tech-list svg { width: 1.5em; height: 1.5em; flex: none; }
 
-/* ---------- Home hero (a first version; mockups to follow) ---------- */
+/* ---------- Home hero (option A: headline first, photo closer) ---------- */
 
+/* What I do as the big heading on the left, my photo on the right. */
 .hero {
   display: grid;
-  grid-template-columns: 1fr auto;
+  /* The photo is centred in the space right of the text column. That
+     column is a little wider than the heading's longest line (about
+     620px at full size, about 43vw below it as the heading scales), so
+     the photo sits nearer the page edge than the text (about twice
+     the gap on the text side at laptop width). Any
+     narrower than the line and the heading wraps onto four lines. */
+  grid-template-columns: minmax(0, min(690px, 51vw)) minmax(0, 1fr);
   align-items: center;
-  gap: 48px;
+  gap: 48px 0;
   padding: 88px 0 24px;
 }
+
+/* On laptops and desktops the hero fills the first screen below the
+   header (68px plus its 1px edge), so the page opens on just this.
+   Capped so very tall monitors don't open on a mostly empty screen.
+   The extra 69px at the bottom centres the content on the whole window
+   rather than the space under the header, which sat it too low.
+   Phones keep the natural height. */
+@media (min-width: 861px) {
+  .hero {
+    min-height: min(calc(100svh - 69px), 1100px);
+    padding: 48px 0 calc(48px + 69px);
+  }
+
+  /* Optical centring. The photo is centred on the heading-to-buttons
+     block, the part the eye weighs, rather than on the whole text
+     column: the small eyebrow above (about 26px with its margin) and
+     the light status line below (about 46px) would otherwise leave it
+     looking low. Both are fixed sizes, so the offset holds at every
+     width: half the difference, 10px up. Without a status line only
+     the eyebrow is left, so the photo comes down half of it instead. */
+  .hero-photo { translate: 0 13px; }
+  .hero:has(.hero-status) .hero-photo { translate: 0 -10px; }
+}
+
+/* Very wide monitors widen the page (see --page-max), but the hero
+   keeps its laptop width, centred, so the photo stays the same distance
+   from the text and the extra room goes into the margins either side. */
+@media (min-width: 1800px) {
+  .hero { max-width: 1200px; margin-inline: auto; }
+}
+
+/* Small laptops and large tablets: the photo column is narrow, so a
+   slightly smaller photo keeps clear of the page edge. */
+@media (min-width: 861px) and (max-width: 1100px) {
+  .hero .hero-photo { width: 24vw; }
+}
+
+/* Bigger than other pages' titles and leads: the hero has most of the
+   first screen to itself. */
+.hero h1 { font-size: clamp(2.3rem, 4.67vw, 4.2rem); }
+.hero .lead { font-size: clamp(1.35rem, 1.67vw, 1.5rem); }
 
 .hero-actions {
   display: flex;
@@ -507,7 +624,10 @@ footer.site a:hover { color: var(--ink); }
 }
 
 .hero-photo {
-  width: clamp(180px, 22vw, 300px);
+  justify-self: center;
+  /* Never larger than at laptop width (1440px): on bigger screens a
+     larger photo started to dominate the heading. */
+  width: clamp(200px, 25.35vw, 365px);
   aspect-ratio: 1;
   object-fit: cover;
   border-radius: 50%;
@@ -515,12 +635,15 @@ footer.site a:hover { color: var(--ink); }
   box-shadow: var(--shadow-card);
 }
 
-@media (max-width: 760px) {
-  .hero { grid-template-columns: 1fr; padding-top: 48px; }
-  .hero-photo { order: -1; width: 140px; }
+/* Phones and narrow tablets: stacked, photo first and smaller, and
+   everything centred under it (left-aligned text under a photo looked
+   lopsided once there was nothing beside it). */
+@media (max-width: 860px) {
+  .hero { grid-template-columns: 1fr; padding-top: 48px; text-align: center; }
+  .hero-photo { order: -1; justify-self: center; width: 140px; }
+  .hero .lead { margin-inline: auto; }
+  .hero-actions, .hero-status { justify-content: center; }
 }
-
-
 
 .hero-status {
   display: flex;
@@ -530,12 +653,10 @@ footer.site a:hover { color: var(--ink); }
   color: var(--ink-soft);
   font-size: 0.9rem;
 }
-.status-dot {
-  flex: none;
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: var(--success);
+.status-icon {
+  width: 20px;
+  height: 20px;
+  color: var(--success);
 }
 
 /* ---------- Case study and post cards ---------- */
@@ -914,24 +1035,96 @@ footer.site a:hover { color: var(--ink); }
 
 /* ---------- Travel photos (bottom of the About page) ---------- */
 
-/* The story on the left, the mosaic beside it; stacked on narrower
-   screens. The story stays in view while the mosaic scrolls past. */
+/* The story of how I got into tech on the left, the mosaic beside it;
+   stacked on narrower screens. The two scroll together (a story that
+   stayed put while the photos moved past looked detached from them).
+   */
 .travel {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr);
-  gap: 32px 48px;
-  align-items: start;
-  padding-top: 56px;
-  border-top: 1px solid var(--line-soft);
+  /* The story a little wider than the photos, like the hero's text and
+     photo: the wider column makes the story shorter and the narrower one
+     makes the photos shorter, so the two end close together and the
+     section fits a laptop browser window (about 780px tall) with room
+     to spare, as airy as "What I do". */
+  grid-template-columns: minmax(0, 1.1425fr) minmax(0, 0.8575fr);
+  gap: 32px 56px;
+  /* The story (label to last line) and the photos are centred on each
+     other, so the photos run as far above the label as below the text.
+     Lining the photos' top up with the label or the heading looked high
+     once the story was cut to one paragraph. */
+  align-items: center;
 }
-.travel-story { position: sticky; top: 100px; }
-.travel-story h2 { margin-bottom: 16px; }
-.travel-text { color: var(--ink-soft); text-wrap: pretty; }
+
+/* Laptops and desktops: like "What I do" above, this section fills one
+   screen with its content centred, and its divider comes one screen
+   after the first (no margin). At 1440 × 900 that leaves about 140px
+   of space each side, close to "What I do"'s 150px. */
+@media (min-width: 861px) {
+  .home-section.travel {
+    margin-top: 0;
+    min-height: min(calc(100svh - 69px), 1100px);
+    /* Only the least space kept above and below; the content is
+       centred, so it matters only on short windows, where 32px (not
+       48px) lets it still fit a 1366 × 768 laptop's browser window. */
+    padding: 32px 0;
+    align-content: center;
+  }
+  /* The left column of photos is centred on the story's heading and
+     text (the top of the "My Journey" capitals to the last line's
+     baseline), like the hero's photo: centring on the whole mosaic, or
+     counting the small label, made the photos look high. The story's
+     margin box is centred against the mosaic, so its bottom margin is
+     made of:
+     - how far the middle photo column runs past the left one: a
+       percentage margin is a share of the story column's width, and
+       the overhang grows with it, measured at 12.18% + 8.75px for the
+       current photos (re-measure if the photos change);
+     - what's above the capitals (the label's line, its 12px margin and
+       0.2184 of the heading's size in Fraunces), less what's below the
+       last baseline (0.425 of the text size in IBM Plex Sans at a 1.6
+       line height), so the centre falls on the visible text. */
+  .travel-story {
+    margin-bottom: calc(
+      min(12.18%, 14.7svh - 23.4px) + 8.75px
+      + 0.8rem * 1.6 + 12px + clamp(1.8rem, 3.2vw, 2.5rem) * 0.2184
+      - clamp(1.2rem, 1.67vw, 1.5rem) * 0.425
+    );
+  }
+  /* On short windows (a 1366 × 768 laptop) the photos would make the
+     section taller than the screen, so their width is capped by the
+     window's height: the mosaic is 1.1038 × its width + 10.4px tall
+     (for the current photos), and with the 80px of padding it must fit
+     in 100svh less the 69px header. The story's margin above follows
+     the same cap (0.1622 × the capped width). On taller windows the
+     cap is wider than the column, so nothing changes. */
+  .travel .travel-mosaic {
+    max-width: calc(90.6svh - 144.4px);
+    justify-self: end;
+  }
+  /* The footer's line comes exactly one screen after this section's
+     divider, as each divider does after the one before; its usual top
+     margin would push it 96px further. */
+  main:has(.home-section.travel) + footer.site { margin-top: 0; }
+  /* As an inline box the label sits in a line sized for the 24px story
+     text, which drops it a few pixels; as a block it starts right at
+     the top of the column. */
+  .travel-story > .eyebrow { display: flex; width: fit-content; }
+}
+/* The same space under the heading as "What I do" (0.6em, 24px at
+   laptop width). */
+.travel-story h2 { margin-bottom: 0.6em; }
+/* The same size and ink as "What I do" (24px at laptop width): it's
+   real content, three paragraphs long, where the soft grey looked faded.
+   Soft grey stays for single supporting lines like the hero's lead. */
+.travel-text {
+  font-size: clamp(1.2rem, 1.67vw, 1.5rem);
+  text-wrap: pretty;
+}
 .travel-text p { margin: 0 0 1em; }
+.travel-text p:last-child { margin-bottom: 0; }
 
 @media (max-width: 860px) {
   .travel { grid-template-columns: 1fr; }
-  .travel-story { position: static; }
 }
 
 /* A mosaic that keeps each photo's shape: columns filled top to

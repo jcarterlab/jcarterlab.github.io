@@ -74,3 +74,14 @@ export function getAbout(): { body: string; summary?: string } {
     summary: typeof data.summary === "string" ? data.summary : undefined,
   };
 }
+
+// Splits the About body into its first section (up to the second `##`
+// heading) and the rest. The home page gives the first one, "What I do",
+// a screen of its own; the rest follows below. If there's only one
+// section, everything is the first and the rest is empty.
+export function splitFirstSection(body: string): { first: string; rest: string } {
+  const headings = [...body.matchAll(/^## /gm)];
+  if (headings.length < 2) return { first: body.trim(), rest: "" };
+  const cut = headings[1].index ?? body.length;
+  return { first: body.slice(0, cut).trim(), rest: body.slice(cut).trim() };
+}

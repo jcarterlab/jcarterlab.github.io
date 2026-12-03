@@ -1,5 +1,5 @@
 ---
-title: The long way round
+title: My Journey
 photos:
   - src: /media/travel/great-wall-china.jpg
     caption: Sunrise from the Great Wall of China
@@ -25,4 +25,4 @@ photos:
     caption: On my honeymoon in Leticia, in the Colombian Amazon
 ---
 
-After my master's I wanted to explore before settling on one path. I taught English in Beijing, got stuck in Cambodia when Covid hit, and spent the next few years editing academic papers from wherever I happened to be: Europe, the Middle East and Latin America. Then home to London, and into AI.
+My passion for tech began in 2018 when I used Tableau to map the changing geography of Chinese innovation in my master's at KCL. Curious about China's tech boom, I spent a year teaching English in Beijing before travelling the world as a freelance academic editor. This exposed me to the literature on tech, inspiring me to wet my feet by building a Retool database app for an NGO in Turkey and a Power BI dashboard for a political risk consultancy in Colombia.

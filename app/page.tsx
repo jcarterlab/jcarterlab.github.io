@@ -1,9 +1,9 @@
 import Link from "next/link";
-import EntryCard from "@/components/EntryCard";
 import JsonLd from "@/components/JsonLd";
 import SectionIcon from "@/components/SectionIcon";
+import TechLogos from "@/components/TechLogos";
 import TravelGallery from "@/components/TravelGallery";
-import { getAbout, getCaseStudies, getPosts, getTravel } from "@/lib/content/files";
+import { getAbout, getTravel, splitFirstSection } from "@/lib/content/files";
 import { markdownToHtml } from "@/lib/markdown";
 import { SITE, alternatesFor } from "@/lib/site";
 
@@ -11,15 +11,11 @@ export const metadata = {
   alternates: alternatesFor("/"),
 };
 
-const LATEST = 3;
-
-// About is the home page: who I am, what I do, how to get in touch, and
-// then the latest case studies and posts. The hero is text on the left
-// and my photo on the right, with a note of what I'm doing now.
+// About is the home page: who I am, what I do and how to get in touch.
+// The hero is text on the left and my photo on the right, with a note of
+// what I'm doing now. Case studies and posts live on their own pages.
 export default function HomePage() {
-  const about = getAbout();
-  const studies = getCaseStudies().slice(0, LATEST);
-  const posts = getPosts().slice(0, LATEST);
+  const about = splitFirstSection(getAbout().body);
   const travel = getTravel();
 
   return (
@@ -36,14 +32,16 @@ export default function HomePage() {
         }}
       />
 
+      {/* What I do as the main heading, my photo beside it. My name is
+          already the wordmark in the header, so it isn't repeated here. */}
       <section className="hero">
         <div className="hero-text">
           <p className="eyebrow about">
             <SectionIcon name="about" />
             {SITE.title}
           </p>
-          <h1>{SITE.name}</h1>
-          <p className="lead">{SITE.tagline}</p>
+          <h1>{SITE.tagline}</h1>
+          <p className="lead">{SITE.intro}</p>
           <div className="hero-actions">
             <a className="button primary" href={`mailto:${SITE.email}`}>
               Get in touch
@@ -54,69 +52,32 @@ export default function HomePage() {
           </div>
           {SITE.status && (
             <p className="hero-status">
-              <span className="status-dot" aria-hidden="true" />
+              <SectionIcon name="available" className="status-icon" />
               {SITE.status}
             </p>
           )}
         </div>
-        <img className="hero-photo" src="/media/profile.png" alt="Jack P. Carter" width="320" height="320" />
+        <img className="hero-photo" src="/media/profile.png" alt="Jack P. Carter" width="400" height="400" />
       </section>
 
-      <section className="home-section prose reveal" dangerouslySetInnerHTML={{ __html: markdownToHtml(about.body) }} />
-
-      <section className="home-section" aria-labelledby="latest-work">
-        <div className="section-top">
-          <div>
-            <p className="eyebrow work">
-              <SectionIcon name="work" />
-              Case studies
-            </p>
-            <h2 id="latest-work">Recent work</h2>
-          </div>
-          <Link href="/work/">All case studies</Link>
-        </div>
-        {studies.length > 0 ? (
-          <ul className="entry-list">
-            {studies.map((study) => (
-              <li key={study.slug}>
-                <EntryCard entry={study} />
-              </li>
-            ))}
-          </ul>
-        ) : (
-          <p className="empty">Case studies will appear here once one is published.</p>
-        )}
+      {/* "What I do" gets a screen of its own, like the hero; the rest
+          of the About text (how I got into tech, how to get in touch)
+          follows below. The technologies are logos, so they're a
+          component rather than part of about.md. */}
+      <section className="home-section prose about-first reveal">
+        <p className="eyebrow about">Experience</p>
+        <div dangerouslySetInnerHTML={{ __html: markdownToHtml(about.first) }} />
+        <TechLogos />
       </section>
-
-      <section className="home-section" aria-labelledby="latest-posts">
-        <div className="section-top">
-          <div>
-            <p className="eyebrow blog">
-              <SectionIcon name="blog" />
-              Blog
-            </p>
-            <h2 id="latest-posts">Latest posts</h2>
-          </div>
-          <Link href="/blog/">All posts</Link>
-        </div>
-        {posts.length > 0 ? (
-          <ul className="entry-list">
-            {posts.map((post) => (
-              <li key={post.slug}>
-                <EntryCard entry={post} />
-              </li>
-            ))}
-          </ul>
-        ) : (
-          <p className="empty">Posts will appear here once one is published.</p>
-        )}
-      </section>
+      {about.rest && (
+        <section className="home-section prose reveal" dangerouslySetInnerHTML={{ __html: markdownToHtml(about.rest) }} />
+      )}
 
       {/* Last on purpose: background about me, not the main thing. */}
       {travel && (
         <section className="home-section travel reveal" aria-labelledby="travel-title">
           <div className="travel-story">
-            <p className="eyebrow about">Before tech</p>
+            <p className="eyebrow about">Background</p>
             <h2 id="travel-title">{travel.title}</h2>
             <div className="travel-text" dangerouslySetInnerHTML={{ __html: markdownToHtml(travel.body) }} />
           </div>

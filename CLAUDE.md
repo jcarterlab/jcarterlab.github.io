@@ -33,8 +33,19 @@ otherwise.
   dark and light rounds): warm paper, near-black ink, one brick red,
   Fraunces headings. Different on purpose from ReceptionWiz's navy and
   blue. The header is solid, the same colour as the page.
-- **Home hero:** option A: text on the left, round photo on the right,
-  a green-dot "now building…" note under the buttons (`SITE.status`).
+- **Home hero:** option A, headline first: on the left the "Developer"
+  eyebrow, the tagline as the `h1` (my name is already the wordmark, so
+  it isn't repeated), `SITE.intro` as the lead, the buttons and a
+  status note with a green briefcase-and-tick icon (`SITE.status`: "Open to freelance work"); a
+  round photo (365px at laptop width and never larger; on very wide
+  screens the hero keeps its laptop width, centred) pulled in on the
+  right, centred on the heading-to-buttons block rather than the whole
+  text column (the light status line below would make it look low). On laptops and desktops the hero fills the first screen
+  (capped at 1100px tall), its content centred on the whole window;
+  phones and narrow tablets keep their natural height,
+  with the photo above and everything centred. (Letting the next heading peek in
+  below was tried and not wanted.) (Centred, option C, was tried and looked
+  empty on wide screens.)
 - **Card:** option 2: cover image beside the text, filling the card's
   left side (stacked on phones), with the case study's `figure` large in
   the brick accent. Posts use the same card, text only.
@@ -46,7 +57,29 @@ otherwise.
 
 - **About** (the home page, `/`): who I am as a freelancer, what I do,
   how to work with me, and a way to get in touch. Short, confident,
-  scannable. It ends with the latest few case studies and blog posts.
+  scannable. After the hero, "What I do" (the first section of
+  `about.md`, labelled "Experience") fills a screen of its own on
+  laptops and desktops; then "My journey" (`travel.md`,
+  labelled "Background"), also one screen: the story and the
+  photo mosaic side by side, the story a little wider (1.1425fr / 0.8575fr,
+  so the section fits a ~720px-tall window), the left
+  column of photos (top of its first photo to bottom of its last)
+  centred on the heading and text (capitals to last baseline), not the
+  whole mosaic or the label, which made the photos look high; the
+  footer's line comes exactly one screen after its divider,
+  scrolling together (not sticky). All
+  body text is 24px ink at laptop width; soft grey only for the hero's
+  one-line lead. A faint
+  divider above each section after the hero. "Work with me" and "How
+  I got into tech" were removed from `about.md` on 2026-12-03 (the
+  latter folded into the travel story). "What I do"
+  ends with the technologies as logos in their brands' own colours with
+  their names (`components/TechLogos.tsx`, no heading, Google Cloud named "GCP"; Simple Icons, plus the
+  official multi-colour Python and Google Cloud logos), never
+  recoloured or redrawn. No client logos: the clients are named in
+  text only, as work done through Mosaique Creative. No lists of
+  recent case studies or posts (removed 2026-12-03): they live on
+  their own pages.
 - **Case studies** (`/work`, `/work/<slug>`): long-form write-ups of a
   project: the problem, my role, what I did, the outcome. Fewer, longer,
   more polished. Each has a summary card on the index page.
@@ -92,7 +125,7 @@ content/
   work/<slug>.md      case studies
   blog/<slug>.md      blog posts
   about.md            the About page's body
-  travel.md           "The long way round": the travel story and photos
+  travel.md           "My journey": the story and photos
                       (title, photos: [{src, caption}]) at the very
                       bottom of the About page; not in the editor yet
 public/media/         images, referenced as /media/<file>
@@ -232,8 +265,9 @@ hex values in rules.
   antialiased.
 - **Logo / wordmark:** Manrope 700.
 - Fluid heading sizes with `clamp()`:
-  - hero `h1`: `clamp(2.3rem, 4.6vw, 3.6rem)`, line-height 1.06,
-    letter-spacing -0.01em
+  - page `h1`: `clamp(2.3rem, 4.6vw, 3.6rem)`, line-height 1.06,
+    letter-spacing -0.01em; the home hero's is larger,
+    `clamp(2.3rem, 4.67vw, 4.2rem)`, with a 1.5rem lead
   - section `h2`: `clamp(1.8rem, 3.2vw, 2.5rem)`, line-height 1.12
   - article body `h2`: 1.4rem; `h3`: 1.05rem, weight 600, body font
   - big numbers: `clamp(3rem, 4.6vw, 4rem)`, letter-spacing -0.02em,
@@ -245,7 +279,8 @@ hex values in rules.
 - **Lead paragraphs**: 1.15rem, soft grey, max ~620px wide.
 - Article text is never wider than about 68ch.
 - British English, sentence case everywhere ("Case studies", not "Case
-  Studies").
+  Studies"), except the home page's section headings, which are in
+  title case ("What I Do", "My Journey"; chosen 2026-12-03).
 
 ### Shape and layout
 
@@ -292,7 +327,9 @@ hex values in rules.
   section (e.g. a person / briefcase or folder / pen or notepad).
   Decorative ones are `aria-hidden`.
 - Thin, faint scrollbars (`scrollbar-width: thin`,
-  `--surface-2` thumb on transparent) on inner scrolling areas.
+  `--surface-2` thumb on transparent) on inner scrolling areas. The
+  page's own scrollbar keeps its full width, in paper colours with a
+  darker thumb so it can still be found.
 - Lists of rows (the editor's lists, tag lists) use a faint band behind
   every other row (`--row-band`) instead of lines.
 
