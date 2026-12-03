@@ -3,7 +3,9 @@
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 
-export type TravelPhoto = { src: string; caption: string; width?: number; height?: number };
+// `thumb` is the small copy shown in the mosaic; `src` is the full photo,
+// loaded only when it's opened large.
+export type TravelPhoto = { src: string; thumb?: string; caption: string; width?: number; height?: number };
 
 // The travel photos as a mosaic that keeps each photo's own shape (no
 // cropping). Clicking one opens it large with its caption; the arrow
@@ -58,7 +60,7 @@ export default function TravelGallery({ photos }: { photos: TravelPhoto[] }) {
               }}
               aria-label={`${photo.caption}: view larger`}
             >
-              <img src={photo.src} alt={photo.caption} width={photo.width} height={photo.height} loading="lazy" decoding="async" />
+              <img src={photo.thumb ?? photo.src} alt={photo.caption} width={photo.width} height={photo.height} loading="lazy" decoding="async" />
             </button>
           </li>
         ))}

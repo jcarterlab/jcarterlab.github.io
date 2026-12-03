@@ -8,7 +8,7 @@ export const SITE = {
   title: "Developer",
   tagline: "AI tools, web apps & data pipelines for any business.",
   // The line under the tagline in the hero.
-  intro: "I build solutions that solve real business problems.",
+  intro: "I build software that takes repetitive work off your hands.",
   // The small note under the hero's buttons, with a briefcase icon: what I'm
   // doing now. Leave empty ("") to hide it.
   status: "Open to freelance work",
@@ -19,6 +19,15 @@ export const SITE = {
   github: "https://github.com/jcarterlab",
   linkedin: "https://www.linkedin.com/in/jack-p-carter-74b608148/",
   locale: "en_GB",
+  // The picture shown when a link to the site is shared (LinkedIn,
+  // WhatsApp, Slack): my photo, title and tagline, 1200 × 630. Redraw it
+  // if the tagline changes.
+  ogImage: {
+    url: "/media/og-image.png",
+    width: 1200,
+    height: 630,
+    alt: "Jack P. Carter, developer: AI tools, web apps & data pipelines for any business.",
+  },
 };
 
 // The repository the editor at /admin saves to. Every save is a commit

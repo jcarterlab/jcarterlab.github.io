@@ -3,7 +3,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { parseTravel } from "@/lib/content/entries";
 import { jpegSize } from "@/lib/content/image-size";
-import { getTravel } from "@/lib/content/files";
+import { getTravel, thumbFor } from "@/lib/content/files";
 
 const file = (frontmatter: string, body = "A story.") => `---\n${frontmatter}\n---\n\n${body}\n`;
 
@@ -27,7 +27,7 @@ describe("parseTravel", () => {
 describe("jpegSize", () => {
   it("reads the size of every travel photo", () => {
     const dir = path.join(process.cwd(), "public/media/travel");
-    for (const name of fs.readdirSync(dir)) {
+    for (const name of fs.readdirSync(dir).filter((entry) => entry.endsWith(".jpg"))) {
       const size = jpegSize(fs.readFileSync(path.join(dir, name)));
       expect(size, name).toBeDefined();
       expect(Math.max(size!.width, size!.height), name).toBeLessThanOrEqual(1600);
@@ -44,5 +44,16 @@ describe("the real travel file", () => {
     const travel = getTravel();
     expect(travel?.photos.length).toBeGreaterThan(0);
     for (const photo of travel!.photos) expect(photo.width, photo.src).toBeGreaterThan(0);
+  });
+});
+
+describe("travel thumbnails", () => {
+  it("live in a thumbs folder beside the photo", () => {
+    expect(thumbFor("/media/travel/a.jpg")).toBe("/media/travel/thumbs/a.jpg");
+  });
+
+  it("exist for every photo, so the mosaic never loads the full ones", () => {
+    const travel = getTravel();
+    for (const photo of travel!.photos) expect(photo.thumb, photo.src).toBe(thumbFor(photo.src));
   });
 });

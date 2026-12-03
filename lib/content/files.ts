@@ -59,9 +59,22 @@ export function getTravel() {
     // A photo listed but not in public/media would show as broken on the
     // live site; better to stop the build and say which.
     if (!fs.existsSync(onDisk)) throw new Error(`content/travel.md lists ${photo.src}, but there's no such file in public/.`);
-    return { ...photo, ...jpegSize(fs.readFileSync(onDisk)) };
+    // The mosaic shows a small copy (about a tenth of the full photo's
+    // weight); the full photo is only loaded when it's opened large. A
+    // photo without one still shows, just more slowly.
+    const thumb = thumbFor(photo.src);
+    const hasThumb = fs.existsSync(path.join(process.cwd(), "public", thumb));
+    return { ...photo, thumb: hasThumb ? thumb : photo.src, ...jpegSize(fs.readFileSync(onDisk)) };
   });
   return { ...travel, photos };
+}
+
+// Where a travel photo's small copy for the mosaic lives: the same
+// name in a thumbs folder beside it (600px wide, made when the photo is
+// added).
+export function thumbFor(src: string): string {
+  const slash = src.lastIndexOf("/");
+  return `${src.slice(0, slash)}/thumbs${src.slice(slash)}`;
 }
 
 // The About page's body (content/about.md). Its frontmatter is optional

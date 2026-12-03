@@ -5,6 +5,7 @@
      clay"). */
   --bg: #f1e8d8;          /* page: warm paper */
   --surface: #faf4ea;     /* cards, pop-ups: a lighter sheet on it */
+  --surface-soft: #f7f0e3; /* contact cards: --surface looked too white */
   --surface-2: #e6dac5;   /* raised bits, scrollbar thumbs */
   --ink: #1f1c18;         /* content text: warm near-black */
   --ink-soft: #6b645a;    /* metadata, explanations, dates */
@@ -155,6 +156,9 @@ header.site .bar {
 }
 
 .wordmark {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
   font-family: var(--font-logo);
   font-weight: 700;
   font-size: 1.2rem;
@@ -187,12 +191,16 @@ header.site .bar {
 
 .site-nav a { white-space: nowrap; }
 
+/* The >_ mark beside my name: a little taller than its capitals. */
+.logo-mark { flex: none; width: 26px; height: 26px; }
+
 /* Phones: the wordmark and three links only just fit side by side. */
 @media (max-width: 480px) {
   header.site .bar { gap: 8px; }
-  .wordmark { font-size: 1.15rem; }
+  .wordmark { gap: 7px; font-size: 1.15rem; }
+  .logo-mark { width: 22px; height: 22px; }
   .site-nav { gap: 0; }
-  .site-nav a { padding: 8px 8px; font-size: 0.9rem; }
+  .site-nav a { padding: 8px 6px; font-size: 0.9rem; }
 }
 
 /* ---------- Footer ---------- */
@@ -1033,6 +1041,108 @@ footer.site a:hover { color: var(--ink); }
 .alt-preview { max-height: 160px; width: auto; border-radius: 10px; border: 1px solid var(--line); }
 @keyframes fade-in { from { opacity: 0; } }
 
+/* ---------- Contact (the end of the About page) ---------- */
+
+/* Like the sections above, one screen of its own on laptops and
+   desktops, with its content centred; the footer's line comes exactly
+   one screen after its divider. My email is the widest card, across the
+   whole width, with GitHub and LinkedIn as two smaller cards below. */
+.contact h2 { margin: 0; }
+.contact-text {
+  margin: 0.6em 0 0;
+  font-size: clamp(1.2rem, 1.67vw, 1.5rem);
+  text-wrap: pretty;
+}
+.contact-links {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 16px;
+  margin-top: 40px;
+}
+.contact-card {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 24px 28px;
+  background: var(--surface-soft);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-card);
+  color: var(--ink);
+  text-decoration: none;
+  transition: border-color var(--quick) var(--motion-easing);
+}
+a.contact-card:hover { border-color: var(--accent); }
+.contact-email { grid-column: 1 / -1; padding: 28px 32px; }
+.contact-icon { flex: none; width: 36px; height: 36px; }
+/* The envelope on a brick tile, like the >_ logo: it marks email as the
+   main way to reach me without a loud button. */
+.contact-tile {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 13px;
+  background: var(--accent);
+  color: var(--on-accent);
+}
+.contact-tile svg { width: 28px; height: 28px; }
+.contact-card-text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+.contact-address {
+  color: var(--ink);
+  font-size: clamp(1.2rem, 1.9vw, 1.7rem);
+  font-weight: 600;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+  transition: color var(--quick) var(--motion-easing);
+}
+.contact-address:hover { color: var(--accent); }
+.contact-name { font-size: 1.35rem; font-weight: 600; }
+.contact-note { color: var(--ink-soft); font-size: 1rem; }
+.contact-arrow {
+  flex: none;
+  width: 24px;
+  height: 24px;
+  color: var(--ink-soft);
+  transition: color var(--quick) var(--motion-easing);
+}
+a.contact-card:hover .contact-arrow { color: var(--accent); }
+/* The copy button keeps its width as its word changes. It's the
+   section's one main action, so it's the brick primary button, pairing
+   with the brick envelope tile (quieter versions went unnoticed). */
+.copy-email { flex: none; min-width: 120px; }
+.copy-email svg { width: 18px; height: 18px; }
+
+@media (min-width: 861px) {
+  .home-section.contact {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: min(calc(100svh - 69px), 1100px);
+    margin-top: 0;
+    padding: 48px 0;
+  }
+  main:has(.home-section.contact) + footer.site { margin-top: 0; }
+}
+/* Phones: the cards stack, and the copy button goes under the address. */
+@media (max-width: 640px) {
+  .contact-links { grid-template-columns: minmax(0, 1fr); }
+  .contact-card, .contact-email { padding: 20px; gap: 16px; }
+  .contact-email { flex-wrap: wrap; }
+  .contact-email .copy-email { width: 100%; }
+  /* Small enough that the address fits on one line on a 375px phone. */
+  .contact-tile { width: 40px; height: 40px; border-radius: 10px; }
+  .contact-tile svg { width: 22px; height: 22px; }
+  .contact-address { font-size: 1.1rem; }
+}
+
 /* ---------- Travel photos (bottom of the About page) ---------- */
 
 /* The story of how I got into tech on the left, the mosaic beside it;
@@ -1101,10 +1211,6 @@ footer.site a:hover { color: var(--ink); }
     max-width: calc(90.6svh - 144.4px);
     justify-self: end;
   }
-  /* The footer's line comes exactly one screen after this section's
-     divider, as each divider does after the one before; its usual top
-     margin would push it 96px further. */
-  main:has(.home-section.travel) + footer.site { margin-top: 0; }
   /* As an inline box the label sits in a line sized for the 24px story
      text, which drops it a few pixels; as a block it starts right at
      the top of the column. */
@@ -1137,9 +1243,11 @@ footer.site a:hover { color: var(--ink); }
   list-style: none;
 }
 .travel-mosaic li { break-inside: avoid; margin-bottom: 12px; }
+/* Phones keep three columns, a little closer together: two made the
+   mosaic about 1,000px of scrolling. Each photo opens large on a tap. */
 @media (max-width: 560px) {
-  .travel-mosaic { columns: 2; column-gap: 10px; }
-  .travel-mosaic li { margin-bottom: 10px; }
+  .travel-mosaic { column-gap: 8px; }
+  .travel-mosaic li { margin-bottom: 8px; }
 }
 
 .travel-tile {

@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import LogoMark from "@/components/LogoMark";
 import { SITE } from "@/lib/site";
 
 const LINKS = [
@@ -25,6 +26,7 @@ export default function SiteHeader() {
     <header className="site">
       <div className="wrap bar">
         <Link href="/" className="wordmark">
+          <LogoMark className="logo-mark" />
           {SITE.name}
         </Link>
         <nav className="site-nav" aria-label="Main">

@@ -49,6 +49,10 @@ otherwise.
 - **Card:** option 2: cover image beside the text, filling the card's
   left side (stacked on phones), with the case study's `figure` large in
   the brick accent. Posts use the same card, text only.
+- **Logo:** a `>_` command-line prompt in paper on a brick rounded
+  square (the "Get in touch" colours), beside my name in the header
+  (`components/LogoMark.tsx`) and as the favicon (`app/icon.svg`, plus
+  `app/apple-icon.png` at 180px for iPhones).
 - The old static site is kept on branch `2026-12-02-pre-markdown`.
 
 ---
@@ -79,7 +83,14 @@ otherwise.
   recoloured or redrawn. No client logos: the clients are named in
   text only, as work done through Mosaique Creative. No lists of
   recent case studies or posts (removed 2026-12-03): they live on
-  their own pages.
+  their own pages. The page ends with "Let's Talk" (labelled
+  "Contact"), also one screen: my email in a wide card (option A of
+  2026-12-03: the envelope on a brick tile like the logo; the address
+  opens a mail app, a brick "Copy" button copies it, for people
+  without one: `components/CopyEmail.tsx`), then GitHub and LinkedIn as
+  two smaller link cards (their marks in ink, `components/BrandMark.tsx`).
+  Only the hero's "Developer" label has an icon; the others are plain
+  (icons on every label diluted it). Phones keep three photo columns.
 - **Case studies** (`/work`, `/work/<slug>`): long-form write-ups of a
   project: the problem, my role, what I did, the outcome. Fewer, longer,
   more polished. Each has a summary card on the index page.
@@ -129,6 +140,12 @@ content/
                       (title, photos: [{src, caption}]) at the very
                       bottom of the About page; not in the editor yet
 public/media/         images, referenced as /media/<file>
+public/media/travel/thumbs/
+                      600px-wide copies of the travel photos for the
+                      mosaic (the full ones open in the lightbox)
+public/media/og-image.png
+                      the 1200 × 630 link-preview picture (photo,
+                      title, tagline); redraw it if the tagline changes
 ```
 
 Frontmatter, checked by one schema in `lib/content/` (a post with a
@@ -224,6 +241,7 @@ hex values in rules.
 :root {
   --bg: #f1e8d8;          /* page: warm paper */
   --surface: #faf4ea;     /* cards, pop-ups: a lighter sheet on it */
+  --surface-soft: #f7f0e3; /* the home page's contact cards (2026-12-03) */
   --surface-2: #e6dac5;   /* raised bits, scrollbar thumbs */
   --ink: #1f1c18;         /* content text: warm near-black */
   --ink-soft: #6b645a;    /* metadata, explanations, dates */

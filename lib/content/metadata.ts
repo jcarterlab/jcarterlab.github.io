@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import type { Entry } from "./entries";
 import { SECTIONS } from "./entries";
-import { alternatesFor } from "../site";
+import { SITE, alternatesFor } from "../site";
 
 // The <title>, description, canonical address and Open Graph tags for
 // one case study or post, so both sections describe themselves the same
@@ -21,7 +21,9 @@ export function entryMetadata(entry: Entry): Metadata {
       publishedTime: entry.date,
       modifiedTime: entry.updated ?? entry.date,
       tags: entry.tags,
-      ...(cover ? { images: [cover] } : {}),
+      // A page's own openGraph replaces the layout's rather than adding
+      // to it, so a post without a cover names the site's picture again.
+      images: [cover ?? SITE.ogImage],
     },
     // Belt and braces: drafts are never built for the public site, but
     // if one ever were, keep it out of search results.

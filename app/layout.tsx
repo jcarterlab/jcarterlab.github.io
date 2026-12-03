@@ -41,7 +41,10 @@ export const metadata: Metadata = {
     siteName: SITE.name,
     locale: SITE.locale,
     type: "website",
+    images: [SITE.ogImage],
   },
+  // Shown large rather than as a small square on X and similar sites.
+  twitter: { card: "summary_large_image" },
 };
 
 // Marks that JavaScript is running before anything paints, so content

@@ -1,6 +1,8 @@
 import Link from "next/link";
 import JsonLd from "@/components/JsonLd";
 import SectionIcon from "@/components/SectionIcon";
+import BrandMark from "@/components/BrandMark";
+import CopyEmail from "@/components/CopyEmail";
 import TechLogos from "@/components/TechLogos";
 import TravelGallery from "@/components/TravelGallery";
 import { getAbout, getTravel, splitFirstSection } from "@/lib/content/files";
@@ -57,7 +59,7 @@ export default function HomePage() {
             </p>
           )}
         </div>
-        <img className="hero-photo" src="/media/profile.png" alt="Jack P. Carter" width="400" height="400" />
+        <img className="hero-photo" src="/media/profile.jpg" alt="Jack P. Carter" width="400" height="400" />
       </section>
 
       {/* "What I do" gets a screen of its own, like the hero; the rest
@@ -84,6 +86,47 @@ export default function HomePage() {
           <TravelGallery photos={travel.photos} />
         </section>
       )}
+
+      {/* The page ends with a way to get in touch: whoever reads this far
+          is the most likely to. My email comes first and largest, shown
+          in full with a button that copies it (a mailto link does
+          nothing on a computer without a mail app), on a brick tile
+          like the logo; GitHub and LinkedIn are smaller cards below. */}
+      <section className="home-section contact reveal" aria-labelledby="contact-title">
+        <p className="eyebrow about">Contact</p>
+        <h2 id="contact-title">Let&apos;s Talk</h2>
+        <p className="contact-text">Tell me what you&apos;re working on, and let&apos;s see how I can help.</p>
+        <div className="contact-links">
+          <div className="contact-card contact-email">
+            <span className="contact-tile">
+              <SectionIcon name="mail" />
+            </span>
+            <div className="contact-card-text">
+              <a className="contact-address" href={`mailto:${SITE.email}`}>
+                {SITE.email}
+              </a>
+              <span className="contact-note">Email</span>
+            </div>
+            <CopyEmail email={SITE.email} />
+          </div>
+          <a className="contact-card" href={SITE.github} rel="me">
+            <BrandMark name="github" className="contact-icon" />
+            <span className="contact-card-text">
+              <span className="contact-name">GitHub</span>
+              <span className="contact-note">{SITE.github.replace("https://github.com/", "")}</span>
+            </span>
+            <SectionIcon name="external" className="contact-arrow" />
+          </a>
+          <a className="contact-card" href={SITE.linkedin} rel="me">
+            <BrandMark name="linkedin" className="contact-icon" />
+            <span className="contact-card-text">
+              <span className="contact-name">LinkedIn</span>
+              <span className="contact-note">{SITE.name}</span>
+            </span>
+            <SectionIcon name="external" className="contact-arrow" />
+          </a>
+        </div>
+      </section>
     </div>
   );
 }
