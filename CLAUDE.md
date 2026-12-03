@@ -93,6 +93,10 @@ otherwise.
   elsewhere just under the header, so no text is hidden), then
   LinkedIn and GitHub as
   two smaller link cards (their marks in ink, `components/BrandMark.tsx`).
+  On hover all three seem to lift up and right: only their shadow
+  moves, down and left (`--shadow-card-lift`, 200ms), with no hover
+  border. Moving the cards themselves blurred or shook their text at
+  150% display scaling.
   Only the hero's "Developer" label has an icon; the others are plain
   (icons on every label diluted it). Phones keep three photo columns.
 - **Case studies** (`/work`, `/work/<slug>`): long-form write-ups of a

@@ -98,7 +98,7 @@ export default function HomePage() {
       <section id="contact" className="home-section contact reveal" aria-labelledby="contact-title">
         <p className="eyebrow about">Contact</p>
         <h2 id="contact-title">Let&apos;s Talk</h2>
-        <p className="contact-text">Tell me what you&apos;re working on, and let&apos;s see how I can help.</p>
+        <p className="contact-text">Tell me what you&apos;re working on and let&apos;s see how I can help.</p>
         <div className="contact-links">
           <div className="contact-card contact-email">
             <span className="contact-tile">

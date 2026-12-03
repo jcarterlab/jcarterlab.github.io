@@ -35,6 +35,10 @@
 
   --radius: 15px;
   --shadow-card: 0 24px 50px -30px rgba(60, 40, 20, 0.3);
+  /* A card picked up under the pointer (the contact cards): the shadow
+     falls further down and to the left, so the card reads as lifted up
+     and to the right. */
+  --shadow-card-lift: -3px 30px 55px -28px rgba(60, 40, 20, 0.38);
 
   --font-display: var(--font-fraunces), Georgia, serif;
   --font-body: var(--font-plex-sans), system-ui, sans-serif;
@@ -1080,9 +1084,24 @@ footer.site a:hover { color: var(--ink); }
   box-shadow: var(--shadow-card);
   color: var(--ink);
   text-decoration: none;
-  transition: border-color var(--quick) var(--motion-easing);
+  /* Only the shadow moves; the card itself stays put. Moving the card
+     even 1px blurred or shook its text and icons at 150% display
+     scaling (a CSS pixel is 1.5 screen pixels there), and moving it in
+     whole screen pixels felt slow and jerky. A soft shadow can glide
+     with no cost to sharpness. 200ms: quick enough to follow the
+     pointer from card to card. */
+  transition: box-shadow 200ms var(--motion-easing);
 }
-a.contact-card:hover { border-color: var(--accent); }
+/* All three cards are actions, so all three answer the pointer the same
+   way: seemingly lifted up and to the right by a deeper shadow. A brick
+   border did this for the two links only, which made the email card
+   look inert, and it flashed on LinkedIn whenever "Get in touch" left
+   the pointer resting there. Keyboard focus lifts them too. */
+.contact-card:hover,
+.contact-card:focus-visible,
+.contact-card:has(:focus-visible) {
+  box-shadow: var(--shadow-card-lift);
+}
 .contact-email { grid-column: 1 / -1; padding: 28px 32px; }
 .contact-icon { flex: none; width: 36px; height: 36px; }
 /* The envelope on a brick tile, like the >_ logo: it marks email as the
