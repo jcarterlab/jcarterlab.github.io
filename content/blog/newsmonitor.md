@@ -5,13 +5,6 @@ updated: 2026-07-16
 summary: A pipeline that tracks news across many sources and languages, with an LLM deciding which stories are worth analysing before any expensive processing happens.
 tags: [llm, pipelines, python]
 draft: false
-client: Personal project
-role: Design and development
-year: 2026
-cover: /media/newsmonitor.jpg
-outcome: Cut LLM processing costs by roughly 80–90%.
-figure: 80–90%
-figureLabel: lower LLM costs
 ---
 
 Monitoring multiple news sources becomes expensive when every article is processed by an LLM. [NewsMonitor](https://github.com/jcarterlab/NewsMonitor) tackles this problem by using an LLM to decide which stories are worth analysing before any expensive downstream processing takes place, reducing costs by roughly 80–90%.

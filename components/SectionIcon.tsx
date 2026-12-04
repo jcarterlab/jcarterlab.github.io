@@ -1,8 +1,8 @@
 // The thin line icon for each section, so they can be told apart at a
-// glance: a person for About, a briefcase for Case studies and a pen for
-// the Blog. Plus the small chevron used in breadcrumbs, the briefcase
-// with a tick beside "Open to freelance work" in the hero, and on the
-// home page's contact cards an envelope, an arrow for the links that
+// glance: a person for About, a magnified document for Case studies and
+// a pen for the Blog. Plus the small chevron used in breadcrumbs, a
+// briefcase with a tick beside "Open to freelance work" in the hero, and
+// on the home page's contact cards an envelope, an arrow for the links that
 // leave the site, and the copy and tick marks on the copy button. All on
 // a 24px grid in the same line style (stroke set in globals.css).
 //
@@ -16,11 +16,15 @@ const PATHS: Record<IconName, string[]> = {
     "M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8Z",
     "M4.5 20.5a7.5 7.5 0 0 1 15 0",
   ],
-  // A briefcase with a handle and a seam across the middle.
+  // A document under a magnifying glass: a closer look at one project.
+  // (A briefcase only said "work"; this sets case studies apart from the
+  // blog's pen.)
   work: [
-    "M4 7.5h16a1 1 0 0 1 1 1V19a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8.5a1 1 0 0 1 1-1Z",
-    "M9 7.5V5.5a1.5 1.5 0 0 1 1.5-1.5h3A1.5 1.5 0 0 1 15 5.5v2",
-    "M3 12.5h18",
+    "M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h4",
+    "M14 3l5 5v2",
+    "M14 3v5h5",
+    "M13.5 16.5a3 3 0 1 0 6 0 3 3 0 0 0-6 0Z",
+    "M18.7 18.7 21 21",
   ],
   // A pen nib writing a line.
   blog: [
@@ -28,7 +32,7 @@ const PATHS: Record<IconName, string[]> = {
     "M13.5 6.5l4 4",
   ],
   chevron: ["m9 6 6 6-6 6"],
-  // The Case studies briefcase with a tick in place of its seam.
+  // A briefcase with a tick: available for work.
   available: [
     "M4 7.5h16a1 1 0 0 1 1 1V19a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8.5a1 1 0 0 1 1-1Z",
     "M9 7.5V5.5a1.5 1.5 0 0 1 1.5-1.5h3A1.5 1.5 0 0 1 15 5.5v2",

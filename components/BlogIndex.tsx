@@ -18,8 +18,9 @@ export default function BlogIndex({ posts, activeTag }: { posts: BlogEntry[]; ac
           <SectionIcon name="blog" />
           Blog
         </p>
-        <h1>{activeTag ? `Posts tagged “${activeTag}”` : "Blog"}</h1>
-        <p className="lead">Short pieces: thoughts, research notes and small experiments.</p>
+        {/* As on Case studies: the label names the section, the heading
+            says what's in it, and there's no lead line. */}
+        <h1>{activeTag ? `Posts tagged “${activeTag}”` : "Thinking out loud"}</h1>
       </header>
 
       {tags.length > 0 && (

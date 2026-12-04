@@ -78,7 +78,7 @@ otherwise.
   I got into tech" were removed from `about.md` on 2026-12-03 (the
   latter folded into the travel story). "What I do"
   ends with the technologies as logos in their brands' own colours with
-  their names (`components/TechLogos.tsx`, no heading, Google Cloud named "GCP"; Simple Icons, plus the
+  their names (`components/TechLogos.tsx`, no heading, five then three on centred lines (wrapping freely on phones), Google Cloud named "GCP"; Simple Icons, plus the
   official multi-colour Python and Google Cloud logos), never
   recoloured or redrawn. No client logos: the clients are named in
   text only, as work done through Mosaique Creative. No lists of
@@ -93,7 +93,8 @@ otherwise.
   elsewhere just under the header, so no text is hidden), then
   LinkedIn and GitHub as
   two smaller link cards (their marks in ink, `components/BrandMark.tsx`).
-  On hover all three seem to lift up and right: only their shadow
+  The cards look like every other card on the site (`--surface`,
+  `--line`, the shadow). On hover all three seem to lift up and right: only their shadow
   moves, down and left (`--shadow-card-lift`, 200ms), with no hover
   border. Moving the cards themselves blurred or shook their text at
   150% display scaling.
@@ -249,7 +250,6 @@ hex values in rules.
 :root {
   --bg: #f1e8d8;          /* page: warm paper */
   --surface: #faf4ea;     /* cards, pop-ups: a lighter sheet on it */
-  --surface-soft: #f7f0e3; /* the home page's contact cards (2026-12-03) */
   --surface-2: #e6dac5;   /* raised bits, scrollbar thumbs */
   --ink: #1f1c18;         /* content text: warm near-black */
   --ink-soft: #6b645a;    /* metadata, explanations, dates */
@@ -260,8 +260,7 @@ hex values in rules.
 
   --line: rgba(31, 28, 24, 0.13);      /* card borders, dividers */
   --line-soft: rgba(31, 28, 24, 0.08); /* the header's bottom edge */
-  --line-firm: rgba(31, 28, 24, 0.18); /* the contact cards' edge */
-  --row-band: color-mix(in srgb, var(--ink) 3%, transparent);
+  --row-band: color-mix(in srgb, var(--ink) 3%, transparent); /* also the menu's current page */
 
   --alert: #b3261e;       /* errors, destructive actions */
   --success: #2f7d4f;     /* "Saved" */
@@ -317,7 +316,9 @@ hex values in rules.
 - **Cards:** `--surface` background, 1px `--line` border, the radius,
   a deep soft shadow (`0 30px 70px -30px rgba(0, 0, 0, 0.55)`),
   padding 40px 44px (28px 24px on phones). Case study and post cards
-  on the index pages share one card component.
+  on the index pages share one card component. Every card, the home
+  page's contact cards included, looks the same and lifts by its
+  shadow on hover (`--shadow-card-lift`, 200ms), never by a border.
 - A card's heading row (`.card-head`): a thin line icon, the heading,
   and a subtle divider under it; icon buttons in the top-right corner,
   20px in from the edges (14px on phones).
@@ -351,7 +352,7 @@ hex values in rules.
   brick on hover.
 - **Icons:** thin line icons, 24px grid, 1.7 stroke, muted ink, drawn
   as inline SVG paths in one `SectionIcon.tsx`-style component, one per
-  section (e.g. a person / briefcase or folder / pen or notepad).
+  section (e.g. a person / magnified document / pen or notepad).
   Decorative ones are `aria-hidden`.
 - Thin, faint scrollbars (`scrollbar-width: thin`,
   `--surface-2` thumb on transparent) on inner scrolling areas. The

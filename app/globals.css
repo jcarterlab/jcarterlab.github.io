@@ -5,7 +5,6 @@
      clay"). */
   --bg: #f1e8d8;          /* page: warm paper */
   --surface: #faf4ea;     /* cards, pop-ups: a lighter sheet on it */
-  --surface-soft: #f7f0e3; /* contact cards: --surface looked too white */
   --surface-2: #e6dac5;   /* raised bits, scrollbar thumbs */
   --ink: #1f1c18;         /* content text: warm near-black */
   --ink-soft: #6b645a;    /* metadata, explanations, dates */
@@ -16,9 +15,6 @@
 
   --line: rgba(31, 28, 24, 0.13);
   --line-soft: rgba(31, 28, 24, 0.08);
-  /* The contact cards' edge: their shade is close to the page's, so a
-     firmer line is what sets them apart. */
-  --line-firm: rgba(31, 28, 24, 0.18);
   --row-band: color-mix(in srgb, var(--ink) 3%, transparent);
 
   --alert: #b3261e;
@@ -35,7 +31,7 @@
 
   --radius: 15px;
   --shadow-card: 0 24px 50px -30px rgba(60, 40, 20, 0.3);
-  /* A card picked up under the pointer (the contact cards): the shadow
+  /* A card picked up under the pointer (every card): the shadow
      falls further down and to the left, so the card reads as lifted up
      and to the right. */
   --shadow-card-lift: -3px 30px 55px -28px rgba(60, 40, 20, 0.38);
@@ -368,9 +364,21 @@ footer.site a:hover { color: var(--ink); }
   position: relative;
   display: grid;
   gap: 10px;
-  transition: border-color var(--quick) var(--motion-easing);
+  /* Lifted by its shadow on hover, like the contact cards on the home
+     page (see .contact-card for why only the shadow moves). */
+  transition: box-shadow 200ms var(--motion-easing);
 }
-.entry-card:hover { border-color: color-mix(in srgb, var(--ink) 26%, transparent); }
+.entry-card:hover,
+.entry-card:has(:focus-visible) {
+  box-shadow: var(--shadow-card-lift);
+}
+/* The cards also fade in as they scroll into view, and .reveal's own
+   transition would otherwise replace the shadow's, making it snap. */
+.js .entry-card.reveal {
+  transition: opacity var(--motion-duration) var(--motion-easing),
+    transform var(--motion-duration) var(--motion-easing),
+    box-shadow 200ms var(--motion-easing);
+}
 
 .entry-card :is(h2, h3) {
   margin: 0;
@@ -536,7 +544,10 @@ footer.site a:hover { color: var(--ink); }
     justify-content: center;
     min-height: min(calc(100svh - 69px), 1100px);
     margin-top: 0;
-    padding: 48px 0;
+    /* 24px more below than above lifts the content 12px: centred by the
+       numbers, the small label on top read as empty space and the
+       heading looked low, close to the divider under the logos. */
+    padding: 48px 0 72px;
   }
 }
 /* The text sits in a wrapper (the logos follow it), so its heading isn't
@@ -547,31 +558,35 @@ footer.site a:hover { color: var(--ink); }
 .prose .eyebrow { margin: 0 0 12px; }
 
 /* The technologies under "What I do": each logo in its brand's colours
-   with the name beside it. Logo, gap and text are all sized in em from
-   one font size that follows the window width, so the whole row shrinks
-   together on smaller screens and only wraps once it would get too
-   small to read. At laptop width it just fills the text's width. */
+   with the name beside it, five on the first line and three on the
+   second, each line centred (one long row looked thin). Logo, gap and
+   text are all sized in em from one font size that follows the window
+   width, so the rows shrink together on smaller screens. */
 .tech-list {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.8em 1.6em;
+  justify-content: center;
+  /* The break below sits on a line of its own, so this gap comes twice
+     between the two lines: 2.6em in all, the same as the space between
+     the text and the logos. */
+  gap: 1.3em 1.6em;
   padding: 0;
   list-style: none;
-  /* 22.5px at laptop width (1440px), where the row fills about 97% of
-     the text's width: a little short of full, so slightly wider font
-     rendering on another computer can't push the last logo onto a new
-     line. Down to 14.4px before it wraps. */
   font-size: clamp(0.9rem, 1.5625vw, 1.40625rem);
 }
-/* Phones and narrow tablets: the row has to wrap anyway, so keep the
-   names at a comfortable reading size instead. */
+/* The empty item that ends the first line: a full-width flex item takes
+   a line of its own, and with no height that line adds only the gap. */
+.tech-list .tech-break { flex-basis: 100%; height: 0; }
+/* Phones and narrow tablets: five don't fit on a line, so let the logos
+   wrap where they fall, still centred, at a comfortable reading size. */
 @media (max-width: 860px) {
   .tech-list { font-size: 1rem; }
+  .tech-list .tech-break { display: none; }
 }
 /* Beats .prose ul's spacing, whose bottom margin would sit the section
    off-centre. The top margin adds to the last paragraph's own, giving
-   the row more room than the space between paragraphs, so it reads as
-   apart from the text. */
+   the logos more room than the space between paragraphs, so they read
+   as apart from the text. */
 .prose .tech-list { margin: 1.2em 0 0; }
 .tech-list li { display: flex; align-items: center; gap: 0.5em; }
 .tech-list svg { width: 1.5em; height: 1.5em; flex: none; }
@@ -1078,8 +1093,10 @@ footer.site a:hover { color: var(--ink); }
   align-items: center;
   gap: 20px;
   padding: 24px 28px;
-  background: var(--surface-soft);
-  border: 1px solid var(--line-firm);
+  /* The same sheet, edge and shadow as the case study and post cards,
+     so every card on the site looks and answers the pointer alike. */
+  background: var(--surface);
+  border: 1px solid var(--line);
   border-radius: var(--radius);
   box-shadow: var(--shadow-card);
   color: var(--ink);
@@ -1093,10 +1110,11 @@ footer.site a:hover { color: var(--ink); }
   transition: box-shadow 200ms var(--motion-easing);
 }
 /* All three cards are actions, so all three answer the pointer the same
-   way: seemingly lifted up and to the right by a deeper shadow. A brick
-   border did this for the two links only, which made the email card
-   look inert, and it flashed on LinkedIn whenever "Get in touch" left
-   the pointer resting there. Keyboard focus lifts them too. */
+   way as the case study and post cards: seemingly lifted up and to the
+   right by a deeper shadow. A brick border did this for the two links
+   only, which made the email card look inert, and it flashed on
+   LinkedIn whenever "Get in touch" left the pointer resting there.
+   Keyboard focus lifts them too. */
 .contact-card:hover,
 .contact-card:focus-visible,
 .contact-card:has(:focus-visible) {

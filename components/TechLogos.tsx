@@ -9,9 +9,11 @@
 // the brands' guidelines allow that, but not recolouring or redrawing.
 // The black brands (Next.js, Vercel, GitHub) are drawn in the page's ink.
 // Google Cloud is named "GCP": the four Google colours already say whose
-// cloud it is, and the short name keeps the row on one line.
+// cloud it is, and the short name keeps the rows short.
 //
 // Decorative: the name beside each logo says what it is.
+
+import { Fragment } from "react";
 
 type Logo = { name: string; viewBox: string; paths: { d: string; fill: string }[]; defs?: JSX.Element };
 
@@ -117,21 +119,29 @@ const LOGOS: Logo[] = [
   },
 ];
 
+const ROW_BREAK = 5;
+
 export default function TechLogos() {
   return (
     // No "Technologies" heading: a row of familiar logos with their
     // names says what it is, and the page stays quieter without it.
     <ul className="tech-list" aria-label="Technologies">
-      {LOGOS.map((logo) => (
-        <li key={logo.name}>
-          <svg viewBox={logo.viewBox} aria-hidden="true" focusable="false">
-            {logo.defs && <defs>{logo.defs}</defs>}
-            {logo.paths.map((path) => (
-              <path key={path.d.slice(0, 24)} d={path.d} fill={path.fill} />
-            ))}
-          </svg>
-          {logo.name}
-        </li>
+      {LOGOS.map((logo, index) => (
+        <Fragment key={logo.name}>
+          {/* Five on the first line, three on the second: one long thin
+              row looked sparse under the text. The break is an empty,
+              hidden item, so screen readers still hear one list. */}
+          {index === ROW_BREAK && <li className="tech-break" aria-hidden="true" />}
+          <li>
+            <svg viewBox={logo.viewBox} aria-hidden="true" focusable="false">
+              {logo.defs && <defs>{logo.defs}</defs>}
+              {logo.paths.map((path) => (
+                <path key={path.d.slice(0, 24)} d={path.d} fill={path.fill} />
+              ))}
+            </svg>
+            {logo.name}
+          </li>
+        </Fragment>
       ))}
     </ul>
   );

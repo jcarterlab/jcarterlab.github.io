@@ -19,8 +19,10 @@ export default function WorkIndex() {
           <SectionIcon name="work" />
           Case studies
         </p>
-        <h1>Case studies</h1>
-        <p className="lead">Projects in depth: the problem, what I did and how it turned out.</p>
+        {/* The label names the section, so the heading says something new
+            rather than repeating it; no lead line under it, as every word
+            has to earn its place. */}
+        <h1>Behind the build</h1>
       </header>
       {studies.length > 0 ? (
         <ul className="entry-list">
