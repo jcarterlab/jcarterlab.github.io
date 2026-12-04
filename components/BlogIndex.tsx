@@ -19,8 +19,10 @@ export default function BlogIndex({ posts, activeTag }: { posts: BlogEntry[]; ac
           Blog
         </p>
         {/* As on Case studies: the label names the section, the heading
-            says what's in it, and there's no lead line. */}
+            sets a tone and the lead says what's here. Filtered by a tag,
+            the heading already says that, so the lead is left out. */}
         <h1>{activeTag ? `Posts tagged “${activeTag}”` : "Thinking out loud"}</h1>
+        {!activeTag && <p className="lead">Short notes on AI, building software and what I&apos;m learning.</p>}
       </header>
 
       {tags.length > 0 && (

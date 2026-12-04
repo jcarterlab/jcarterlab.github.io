@@ -24,10 +24,12 @@
      ink, as RGB channels so each use can set its own opacity). */
   --dim: 31 28 24;
 
-  /* One muted tint per section, for its icon, eyebrow and tag chips. */
+  /* Each section's colour for its icon, eyebrow and tag chips. All brick
+     now (plum and moss were tried), so the site has one accent; kept as
+     separate names so a section could be given its own again. */
   --tint-about: var(--accent);
-  --tint-work: #5b4a8a;   /* plum */
-  --tint-blog: #4a6b35;   /* moss */
+  --tint-work: var(--accent);
+  --tint-blog: var(--accent);
 
   --radius: 15px;
   --shadow-card: 0 24px 50px -30px rgba(60, 40, 20, 0.3);

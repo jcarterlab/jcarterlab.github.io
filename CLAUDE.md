@@ -266,17 +266,18 @@ hex values in rules.
   --success: #2f7d4f;     /* "Saved" */
   --dim: 31 28 24;        /* behind pop-ups: rgb(var(--dim) / 0.5) */
 
-  /* One muted tint per section, for its icon, eyebrow and tag chips. */
+  /* Each section's colour for its icon, eyebrow and tag chips: all
+     brick since 2026-12-04 (plum and moss were tried). */
   --tint-about: var(--accent);
-  --tint-work: #5b4a8a;   /* plum */
-  --tint-blog: #4a6b35;   /* moss */
+  --tint-work: var(--accent);
+  --tint-blog: var(--accent);
 }
 ```
 
 - Text hierarchy: ink for content, soft grey for metadata; secondary
   detail goes **smaller and greyer**, not into a new colour.
-- Section tints are muted and used sparingly (an icon, an eyebrow
-  label, an outlined chip): never as large fills.
+- Section tints (all brick now, one theme colour) are used sparingly
+  (an icon, an eyebrow label, an outlined chip): never as large fills.
 - The brick accent is for the one main action in a view (the primary
   button) and the occasional big number. Everything else is quiet.
 - The page is plain paper, no gradients; cards are a lighter sheet with
@@ -352,7 +353,7 @@ hex values in rules.
   brick on hover.
 - **Icons:** thin line icons, 24px grid, 1.7 stroke, muted ink, drawn
   as inline SVG paths in one `SectionIcon.tsx`-style component, one per
-  section (e.g. a person / magnified document / pen or notepad).
+  section (a person / a magnifying glass / a pen).
   Decorative ones are `aria-hidden`.
 - Thin, faint scrollbars (`scrollbar-width: thin`,
   `--surface-2` thumb on transparent) on inner scrolling areas. The

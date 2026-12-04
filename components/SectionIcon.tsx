@@ -1,5 +1,5 @@
 // The thin line icon for each section, so they can be told apart at a
-// glance: a person for About, a magnified document for Case studies and
+// glance: a person for About, a magnifying glass for Case studies and
 // a pen for the Blog. Plus the small chevron used in breadcrumbs, a
 // briefcase with a tick beside "Open to freelance work" in the hero, and
 // on the home page's contact cards an envelope, an arrow for the links that
@@ -16,15 +16,11 @@ const PATHS: Record<IconName, string[]> = {
     "M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8Z",
     "M4.5 20.5a7.5 7.5 0 0 1 15 0",
   ],
-  // A document under a magnifying glass: a closer look at one project.
-  // (A briefcase only said "work"; this sets case studies apart from the
-  // blog's pen.)
+  // A magnifying glass: a closer look at one project. On its own, as a
+  // document under it was too small and busy beside the blog's pen.
   work: [
-    "M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h4",
-    "M14 3l5 5v2",
-    "M14 3v5h5",
-    "M13.5 16.5a3 3 0 1 0 6 0 3 3 0 0 0-6 0Z",
-    "M18.7 18.7 21 21",
+    "M4 10.5a6.5 6.5 0 1 0 13 0 6.5 6.5 0 0 0-13 0Z",
+    "m15.3 15.3 5.2 5.2",
   ],
   // A pen nib writing a line.
   blog: [

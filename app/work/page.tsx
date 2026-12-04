@@ -20,9 +20,11 @@ export default function WorkIndex() {
           Case studies
         </p>
         {/* The label names the section, so the heading says something new
-            rather than repeating it; no lead line under it, as every word
-            has to earn its place. */}
+            rather than repeating it; the heading sets a tone, so the lead
+            says plainly what a case study holds, and that these go deeper
+            than the blog's short notes. */}
         <h1>Behind the build</h1>
+        <p className="lead">Deep dives into real projects, from the problem to the result.</p>
       </header>
       {studies.length > 0 ? (
         <ul className="entry-list">
