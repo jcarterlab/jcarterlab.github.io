@@ -3,7 +3,6 @@ import JsonLd from "@/components/JsonLd";
 import SectionIcon from "@/components/SectionIcon";
 import BrandMark from "@/components/BrandMark";
 import CopyEmail from "@/components/CopyEmail";
-import SectionSettle from "@/components/SectionSettle";
 import TechLogos from "@/components/TechLogos";
 import TravelGallery from "@/components/TravelGallery";
 import { getAbout, getTravel, splitFirstSection } from "@/lib/content/files";
@@ -34,8 +33,6 @@ export default function HomePage() {
           sameAs: [SITE.github, SITE.linkedin],
         }}
       />
-      {/* Moves the page section by section on laptops and desktops. */}
-      <SectionSettle />
 
       {/* What I do as the main heading, my photo beside it. My name is
           already the wordmark in the header, so it isn't repeated here. */}

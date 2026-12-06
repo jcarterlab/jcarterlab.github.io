@@ -71,22 +71,10 @@ otherwise.
   centred on the heading and text (capitals to last baseline), not the
   whole mosaic or the label, which made the photos look high; the
   footer's line comes exactly one screen after its divider,
-  scrolling together (not sticky). On laptops and desktops at least
-  700px tall, the page moves section by section
-  (`components/SectionSettle.tsx`, rules in `lib/section-settle.ts`):
-  one wheel click, trackpad swipe, arrow key, Page Up/Down or Space
-  glides straight to the next or previous section (each section's top
-  under the header, or the page's bottom), 900ms on the site easing;
-  Home and End go to the first and last. A second scroll or key press
-  the same way during a glide carries it on, at the speed it's already
-  going, to the section after (so several sections needn't wait for
-  each glide to end); one wheel turn of several clicks, a trackpad's
-  momentum, a held key or the other way during it are ignored. After a
-  glide, a pause or a full wheel click (40px+) starts the next step. Touch, the scrollbar, find-in-page and "Get in
-  touch" scroll normally; not with a photo open. Tried first: CSS
-  scroll snap (too fast, only near a section), then gliding on once a
-  scroll stopped or slowed (2026-12-05): it stopped on a section and
-  set off again, as the browser never says when a scroll is finished. All
+  scrolling together (not sticky). The page scrolls freely: moving it
+  section by section (CSS scroll snap, then a scripted glide with
+  small scrolls allowed, 2026-12-05/06) was tried and removed, as it
+  never felt as responsive as the reader's own scrolling. All
   body text is 24px ink at laptop width; soft grey only for the hero's
   one-line lead. A faint
   divider above each section after the hero. "Work with me" and "How
