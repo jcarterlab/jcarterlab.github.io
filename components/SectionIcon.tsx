@@ -5,7 +5,7 @@
 // belted briefcase and a fork in the road for the home page's
 // Experience and Background labels, and on the contact cards (and the
 // Contact label) an envelope, an arrow for the links that
-// leave the site, and the copy and tick marks on the copy button. All on
+// leave the site, one pointing along for those that stay, and the copy and tick marks on the copy button. All on
 // a 24px grid in the same line style (stroke set in globals.css).
 //
 // Decorative: the text next to an icon always says what it is.
@@ -19,7 +19,8 @@ type IconName =
   | "mail"
   | "copy"
   | "tick"
-  | "external";
+  | "external"
+  | "arrow";
 
 const PATHS: Record<IconName, string[]> = {
   // Head and shoulders.
@@ -68,7 +69,7 @@ const PATHS: Record<IconName, string[]> = {
     "M9.6 11.9a0.3 0.3 0 1 0 0.6 0a0.3 0.3 0 1 0 -0.6 0M7.25 9.55a0.3 0.3 0 1 0 0.6 0a0.3 0.3 0 1 0 -0.6 0M4.9 7.2a0.3 0.3 0 1 0 0.6 0a0.3 0.3 0 1 0 -0.6 0",
   ],
   // An envelope with its flap folded down. Well-rounded corners (2.5),
-  // softer than the other boxes' 1, so on its brick tile it sits easily
+  // softer than the other boxes' 1, so on its green tile it sits easily
   // beside the round GitHub mark and LinkedIn's rounded square.
   mail: [
     "M5.5 5.5h13a2.5 2.5 0 0 1 2.5 2.5v8a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 16V8a2.5 2.5 0 0 1 2.5-2.5Z",
@@ -82,6 +83,8 @@ const PATHS: Record<IconName, string[]> = {
   tick: ["m5 12.5 4.5 4.5L19 7.5"],
   // An arrow up and out, for links to other sites.
   external: ["M7 17 17 7", "M8.5 7H17v8.5"],
+  // An arrow pointing along, for links to other pages of this site.
+  arrow: ["M5 12h14", "m13 6 6 6-6 6"],
 };
 
 export default function SectionIcon({ name, className }: { name: IconName; className?: string }) {

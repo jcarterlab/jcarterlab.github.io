@@ -99,10 +99,11 @@ export default function HomePage() {
       {/* The page ends with a way to get in touch: whoever reads this far
           is the most likely to. My email comes first, shown
           in full with a button that copies it (a mailto link does
-          nothing on a computer without a mail app). Three equal cards,
-          each with a thick top edge in its own colour (brick, LinkedIn's
-          blue, GitHub's black): the colour the rest of the page has from
-          its photos and logos, where three pale cards looked flat. */}
+          nothing on a computer without a mail app). Equal cards, each
+          with a thick top edge in its own colour (green, LinkedIn's
+          blue, GitHub's black, then brick for the site's own pages):
+          the colour the rest of the page has from its photos and logos,
+          where pale cards looked flat. */}
       <section id="contact" className="home-section contact reveal" aria-labelledby="contact-title">
         <p className="eyebrow about">
           <SectionIcon name="mail" />
@@ -112,7 +113,7 @@ export default function HomePage() {
         <p className="contact-text">Tell me what you&apos;re working on and let&apos;s see how I can help.</p>
         <div className="contact-links">
           <div className="contact-card contact-email">
-            {/* On a brick tile like the logo, so it's as solid as LinkedIn's
+            {/* On a green tile, so it's as solid as LinkedIn's
                 square and GitHub's mark beside it, and unlike the thin
                 envelope on the label above. Not Gmail's logo: the card
                 means "email me", not "a Gmail account". */}
@@ -146,6 +147,29 @@ export default function HomePage() {
             </span>
             <SectionIcon name="external" className="contact-arrow" />
           </a>
+          {/* A second, centred row: for whoever wants to see more before
+              getting in touch. On brick tiles, the site's colour, with an arrow
+              that points along rather than out, as they stay on the site. */}
+          <Link className="contact-card contact-more" href="/work/">
+            <span className="contact-icon contact-tile">
+              <SectionIcon name="work" />
+            </span>
+            <span className="contact-card-text">
+              <span className="contact-name">Case studies</span>
+              <span className="contact-note">Deep dives into real projects</span>
+            </span>
+            <SectionIcon name="arrow" className="contact-arrow" />
+          </Link>
+          <Link className="contact-card contact-more" href="/blog/">
+            <span className="contact-icon contact-tile">
+              <SectionIcon name="blog" />
+            </span>
+            <span className="contact-card-text">
+              <span className="contact-name">Blog</span>
+              <span className="contact-note">Short notes on AI and software</span>
+            </span>
+            <SectionIcon name="arrow" className="contact-arrow" />
+          </Link>
         </div>
       </section>
     </div>

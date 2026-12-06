@@ -88,15 +88,22 @@ otherwise.
   recent case studies or posts (removed 2026-12-03): they live on
   their own pages. The page ends with "Let's Talk" (labelled
   "Contact"), also one screen: three equal cards in a row, Email,
-  LinkedIn, GitHub (option B3 of 2026-12-05), 150px tall at laptop
-  width (a centred triangle was tried and not wanted), stacked full
-  width below 1150px. Each has a thick top edge in its own colour: brick, LinkedIn's
-  blue (`--brand-linkedin`), GitHub's black (ink), with its mark in the
-  same colour (`components/BrandMark.tsx`; Email's is a paper envelope on
-  a brick tile like the logo, not Gmail's logo); pale cards alone looked flat
+  LinkedIn, GitHub (option B3 of 2026-12-05), and under them, centred,
+  Case studies and Blog (added 2026-12-06, so the section isn't thin),
+  all 140px tall at laptop width (a centred triangle was tried and not
+  wanted), stacked full width below 1150px. Each has a thick top edge
+  in its own colour: Email green (`--success`, the hero's "Open to
+  freelance work" green: email is the preferred way in), LinkedIn's
+  blue (`--brand-linkedin`), GitHub's black (ink), and brick for Case
+  studies and Blog, the site's own pages, so each row is grouped by
+  what it's for (quieter or grey bottom cards were tried). Each mark is
+  in its card's colour (`components/BrandMark.tsx`; Email's is a paper
+  envelope on a green tile, not Gmail's logo; the bottom two have their
+  section icons on brick tiles and an arrow pointing along, as they stay
+  on the site); pale cards alone looked flat
   after the colourful sections above. Name on the first line, detail
   under it (the address, my name, my handle). The address opens a mail
-  app; a brick copy icon button copies it, for people without one
+  app; a green copy icon button copies it, for people without one
   (`components/CopyEmail.tsx`). The hero's "Get in touch" scrolls down
   to it, `#contact`, rather than opening a mail app: to the very
   bottom, footer included, on laptops 700px tall or more; elsewhere
@@ -275,7 +282,7 @@ hex values in rules.
   --row-band: color-mix(in srgb, var(--ink) 3%, transparent); /* also the menu's current page */
 
   --alert: #b3261e;       /* errors, destructive actions */
-  --success: #2f7d4f;     /* "Saved" */
+  --success: #316b4c;     /* "Saved", the hero's status, the Email card */
   --dim: 31 28 24;        /* behind pop-ups: rgb(var(--dim) / 0.5) */
 
   /* Each section's colour for its icon, eyebrow and tag chips: all

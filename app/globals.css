@@ -18,7 +18,10 @@
   --row-band: color-mix(in srgb, var(--ink) 3%, transparent);
 
   --alert: #b3261e;
-  --success: #2f7d4f;
+  /* A deep, calm green (OKLCH 0.48 lightness, as the brick; 0.08
+     chroma, half LinkedIn's) so the Email card sits evenly beside
+     LinkedIn's blue and GitHub's black: the brighter #2f7d4f stood out. */
+  --success: #316b4c;
 
   /* What the page dims to behind pop-ups and the enlarged photos (the
      ink, as RGB channels so each use can set its own opacity). */
@@ -1097,10 +1100,16 @@ footer.site a:hover { color: var(--ink); }
    which looked unbalanced, and the three in a centred triangle.) */
 .contact-links {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(6, minmax(0, 1fr));
   gap: 16px;
   margin-top: 40px;
 }
+/* Six columns, each card two wide: three on the first row, and Case
+   studies and Blog centred under them (columns 2–5), the same size, so
+   the section is less thin at the end of the page. */
+.contact-card { grid-column: span 2; }
+.contact-more:nth-last-child(2) { grid-column: 2 / span 2; }
+.contact-more { --card-edge: var(--accent); }
 /* Icon, name and action on the first line; the detail under the name
    runs on under the action too, so the full address fits on one line
    in a card a third of the row wide. */
@@ -1109,9 +1118,9 @@ footer.site a:hover { color: var(--ink); }
   grid-template-columns: auto minmax(0, 1fr) auto;
   align-items: center;
   gap: 4px 18px;
-  /* 150px tall at laptop width, with the icon, words and action scaled
-     up to match, so the row has some presence at the end of the page. */
-  padding: 37.5px 22px 37.5px 28px;
+  /* 140px tall at laptop width, with the icon, words and action scaled
+     up to match, so the rows have some presence at the end of the page. */
+  padding: 32.5px 22px 32.5px 28px;
   /* The same sheet, edge and shadow as the case study and post cards,
      so every card on the site looks and answers the pointer alike. */
   background: var(--surface);
@@ -1129,7 +1138,14 @@ footer.site a:hover { color: var(--ink); }
      pointer from card to card. */
   transition: box-shadow 200ms var(--motion-easing);
 }
-.contact-email { --card-edge: var(--accent); }
+/* Email is green, the "Open to freelance work" green from the hero: the
+   follow-through to it, and the one way to reach me that isn't a brand.
+   That leaves brick to Case studies and Blog below, the site's own pages
+   in the site's own colour, so each row is grouped by what it's for. */
+.contact-email { --card-edge: var(--success); }
+.contact-email .contact-tile { background: var(--success); }
+.contact-email .copy-email { color: var(--success); }
+.contact-email .copy-email:hover { border-color: var(--success); }
 .contact-linkedin { --card-edge: var(--brand-linkedin); }
 .contact-github { --card-edge: var(--ink); }
 /* All three cards are actions, so all three answer the pointer the same
@@ -1174,7 +1190,7 @@ footer.site a:hover { color: var(--ink); }
 }
 a.contact-card:hover .contact-arrow { color: var(--accent); }
 /* The copy button: an icon button (44px, a little larger than elsewhere
-   to suit the larger cards) in brick, since
+   to suit the larger cards) in colour (its card's green, above), since
    copying is the section's main action and a grey one went unnoticed. */
 .copy-email {
   display: grid;
@@ -1231,6 +1247,8 @@ a.contact-card:hover .contact-arrow { color: var(--accent); }
    on one line, so the cards stack, each the full width. */
 @media (max-width: 1150px) {
   .contact-links { grid-template-columns: minmax(0, 1fr); }
+  .contact-card,
+  .contact-more:nth-last-child(2) { grid-column: auto; }
 }
 @media (max-width: 640px) {
   .contact-card { padding: 18px 16px 18px 18px; }
