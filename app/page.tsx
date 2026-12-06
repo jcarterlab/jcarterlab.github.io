@@ -110,7 +110,10 @@ export default function HomePage() {
           Contact
         </p>
         <h2 id="contact-title">Let&apos;s Talk</h2>
-        <p className="contact-text">Tell me what you&apos;re working on and let&apos;s see how I can help.</p>
+        {/* Names both rows: the top one to get in touch, the bottom
+            one (Case studies, Blog) for whoever wants to see more first,
+            so the bottom cards don't read as more ways to contact me. */}
+        <p className="contact-text">Tell me what you&apos;re working on, or see what I&apos;ve done first.</p>
         <div className="contact-links">
           <div className="contact-card contact-email">
             {/* On a green tile, so it's as solid as LinkedIn's
