@@ -12,7 +12,7 @@ npm install
 npm run dev
 ```
 
-Then open http://localhost:3000. Drafts show locally and nowhere else.
+Then open http://localhost:3001. Drafts show locally and nowhere else.
 
 ## Writing
 

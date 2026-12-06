@@ -3,6 +3,7 @@ import JsonLd from "@/components/JsonLd";
 import SectionIcon from "@/components/SectionIcon";
 import BrandMark from "@/components/BrandMark";
 import CopyEmail from "@/components/CopyEmail";
+import SectionSettle from "@/components/SectionSettle";
 import TechLogos from "@/components/TechLogos";
 import TravelGallery from "@/components/TravelGallery";
 import { getAbout, getTravel, splitFirstSection } from "@/lib/content/files";
@@ -33,6 +34,8 @@ export default function HomePage() {
           sameAs: [SITE.github, SITE.linkedin],
         }}
       />
+      {/* Moves the page section by section on laptops and desktops. */}
+      <SectionSettle />
 
       {/* What I do as the main heading, my photo beside it. My name is
           already the wordmark in the header, so it isn't repeated here. */}
@@ -70,7 +73,10 @@ export default function HomePage() {
           follows below. The technologies are logos, so they're a
           component rather than part of about.md. */}
       <section className="home-section prose about-first reveal">
-        <p className="eyebrow about">Experience</p>
+        <p className="eyebrow about">
+          <SectionIcon name="experience" />
+          Experience
+        </p>
         <div dangerouslySetInnerHTML={{ __html: markdownToHtml(about.first) }} />
         <TechLogos />
       </section>
@@ -82,7 +88,10 @@ export default function HomePage() {
       {travel && (
         <section className="home-section travel reveal" aria-labelledby="travel-title">
           <div className="travel-story">
-            <p className="eyebrow about">Background</p>
+            <p className="eyebrow about">
+              <SectionIcon name="background" />
+              Background
+            </p>
             <h2 id="travel-title">{travel.title}</h2>
             <div className="travel-text" dangerouslySetInnerHTML={{ __html: markdownToHtml(travel.body) }} />
           </div>
@@ -91,31 +100,40 @@ export default function HomePage() {
       )}
 
       {/* The page ends with a way to get in touch: whoever reads this far
-          is the most likely to. My email comes first and largest, shown
+          is the most likely to. My email comes first, shown
           in full with a button that copies it (a mailto link does
-          nothing on a computer without a mail app), on a brick tile
-          like the logo; GitHub and LinkedIn are smaller cards below. */}
+          nothing on a computer without a mail app). Three equal cards,
+          each with a thick top edge in its own colour (brick, LinkedIn's
+          blue, GitHub's black): the colour the rest of the page has from
+          its photos and logos, where three pale cards looked flat. */}
       <section id="contact" className="home-section contact reveal" aria-labelledby="contact-title">
-        <p className="eyebrow about">Contact</p>
+        <p className="eyebrow about">
+          <SectionIcon name="mail" />
+          Contact
+        </p>
         <h2 id="contact-title">Let&apos;s Talk</h2>
         <p className="contact-text">Tell me what you&apos;re working on and let&apos;s see how I can help.</p>
         <div className="contact-links">
           <div className="contact-card contact-email">
-            <span className="contact-tile">
+            {/* On a brick tile like the logo, so it's as solid as LinkedIn's
+                square and GitHub's mark beside it, and unlike the thin
+                envelope on the label above. Not Gmail's logo: the card
+                means "email me", not "a Gmail account". */}
+            <span className="contact-icon contact-tile">
               <SectionIcon name="mail" />
             </span>
             <div className="contact-card-text">
-              <a className="contact-address" href={`mailto:${SITE.email}`}>
+              <span className="contact-name">Email</span>
+              <a className="contact-note contact-address" href={`mailto:${SITE.email}`}>
                 {SITE.email}
               </a>
-              <span className="contact-note">Email</span>
             </div>
             <CopyEmail email={SITE.email} />
           </div>
           {/* LinkedIn before GitHub: most visitors here are clients, who
               check experience and get in touch there; GitHub is
               supporting evidence. */}
-          <a className="contact-card" href={SITE.linkedin} rel="me">
+          <a className="contact-card contact-linkedin" href={SITE.linkedin} rel="me">
             <BrandMark name="linkedin" className="contact-icon" />
             <span className="contact-card-text">
               <span className="contact-name">LinkedIn</span>
@@ -123,7 +141,7 @@ export default function HomePage() {
             </span>
             <SectionIcon name="external" className="contact-arrow" />
           </a>
-          <a className="contact-card" href={SITE.github} rel="me">
+          <a className="contact-card contact-github" href={SITE.github} rel="me">
             <BrandMark name="github" className="contact-icon" />
             <span className="contact-card-text">
               <span className="contact-name">GitHub</span>

@@ -71,7 +71,22 @@ otherwise.
   centred on the heading and text (capitals to last baseline), not the
   whole mosaic or the label, which made the photos look high; the
   footer's line comes exactly one screen after its divider,
-  scrolling together (not sticky). All
+  scrolling together (not sticky). On laptops and desktops at least
+  700px tall, the page moves section by section
+  (`components/SectionSettle.tsx`, rules in `lib/section-settle.ts`):
+  one wheel click, trackpad swipe, arrow key, Page Up/Down or Space
+  glides straight to the next or previous section (each section's top
+  under the header, or the page's bottom), 900ms on the site easing;
+  Home and End go to the first and last. A second scroll or key press
+  the same way during a glide carries it on, at the speed it's already
+  going, to the section after (so several sections needn't wait for
+  each glide to end); one wheel turn of several clicks, a trackpad's
+  momentum, a held key or the other way during it are ignored. After a
+  glide, a pause or a full wheel click (40px+) starts the next step. Touch, the scrollbar, find-in-page and "Get in
+  touch" scroll normally; not with a photo open. Tried first: CSS
+  scroll snap (too fast, only near a section), then gliding on once a
+  scroll stopped or slowed (2026-12-05): it stopped on a section and
+  set off again, as the browser never says when a scroll is finished. All
   body text is 24px ink at laptop width; soft grey only for the hero's
   one-line lead. A faint
   divider above each section after the hero. "Work with me" and "How
@@ -84,22 +99,31 @@ otherwise.
   text only, as work done through Mosaique Creative. No lists of
   recent case studies or posts (removed 2026-12-03): they live on
   their own pages. The page ends with "Let's Talk" (labelled
-  "Contact"), also one screen: my email in a wide card (option A of
-  2026-12-03: the envelope on a brick tile like the logo; the address
-  opens a mail app, a brick "Copy" button copies it, for people
-  without one: `components/CopyEmail.tsx`; the hero's "Get in touch"
-  scrolls down to it, `#contact`, rather than opening a mail app: to
-  the very bottom, footer included, on laptops 700px tall or more;
-  elsewhere just under the header, so no text is hidden), then
-  LinkedIn and GitHub as
-  two smaller link cards (their marks in ink, `components/BrandMark.tsx`).
+  "Contact"), also one screen: three equal cards in a row, Email,
+  LinkedIn, GitHub (option B3 of 2026-12-05), 150px tall at laptop
+  width (a centred triangle was tried and not wanted), stacked full
+  width below 1150px. Each has a thick top edge in its own colour: brick, LinkedIn's
+  blue (`--brand-linkedin`), GitHub's black (ink), with its mark in the
+  same colour (`components/BrandMark.tsx`; Email's is a paper envelope on
+  a brick tile like the logo, not Gmail's logo); pale cards alone looked flat
+  after the colourful sections above. Name on the first line, detail
+  under it (the address, my name, my handle). The address opens a mail
+  app; a brick copy icon button copies it, for people without one
+  (`components/CopyEmail.tsx`). The hero's "Get in touch" scrolls down
+  to it, `#contact`, rather than opening a mail app: to the very
+  bottom, footer included, on laptops 700px tall or more; elsewhere
+  just under the header, so no text is hidden.
   The cards look like every other card on the site (`--surface`,
   `--line`, the shadow). On hover all three seem to lift up and right: only their shadow
   moves, down and left (`--shadow-card-lift`, 200ms), with no hover
   border. Moving the cards themselves blurred or shook their text at
   150% display scaling.
-  Only the hero's "Developer" label has an icon; the others are plain
-  (icons on every label diluted it). Phones keep three photo columns.
+  Every label has an icon (since 2026-12-05): a person for "Developer",
+  a belted briefcase for Experience, a fork in the road for
+  Background (one way taken, the other dotted: the route I chose), an
+  envelope for Contact. Drawn for the idea, not my own details (code,
+  travel), which were tried and not wanted; a clock turning back was
+  tried for Background. Phones keep three photo columns.
 - **Case studies** (`/work`, `/work/<slug>`): long-form write-ups of a
   project: the problem, my role, what I did, the outcome. Fewer, longer,
   more polished. Each has a summary card on the index page.
@@ -465,7 +489,7 @@ cubic-bezier(0.4, 0, 0.2, 1)`, `--quick: 150ms`, `--hover-delay:
   briefly.
 - If a request is ambiguous, pick the most likely reading, say which,
   and offer the alternative.
-- Verify changes in the running site (localhost:3000), measuring rather
+- Verify changes in the running site (localhost:3001), measuring rather
   than assuming, and say clearly what was and wasn't verified. Clean up
   any test content created.
 - Point out problems or risks (privacy, data loss, UX friction), but

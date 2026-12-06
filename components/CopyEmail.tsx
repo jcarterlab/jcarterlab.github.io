@@ -6,8 +6,10 @@ import SectionIcon from "@/components/SectionIcon";
 // Copies my email address. "Get in touch" and the address itself open a
 // mail app, which does nothing on a computer without one set up (common
 // with webmail), so one click puts the address on the clipboard instead.
-// Brick, the section's main action, so people notice it; it turns green
-// with a tick for a moment once copied, like the editor's Save.
+// An icon in the corner of the email card, in brick like the card's top
+// edge: a word button took too much of a card a third of the row wide,
+// leaving the address too little room. It turns into a green tick for a
+// moment once copied, like the editor's Save.
 export default function CopyEmail({ email }: { email: string }) {
   const [state, setState] = useState<"idle" | "copied" | "failed">("idle");
 
@@ -29,18 +31,21 @@ export default function CopyEmail({ email }: { email: string }) {
     }
   }
 
-  const label = state === "copied" ? "Copied" : state === "failed" ? "Select it instead" : "Copy";
+  const status = state === "copied" ? "Copied" : state === "failed" ? "Couldn't copy: select the address instead" : "";
 
   return (
     <button
       type="button"
-      className={`button primary copy-email${state === "copied" ? " is-saved" : ""}`}
+      className={`copy-email${state === "copied" ? " is-copied" : ""}`}
       onClick={copy}
-      title="Copy my email address"
-      aria-label={state === "idle" ? `Copy my email address, ${email}` : undefined}
+      title={status || "Copy my email address"}
+      aria-label={`Copy my email address, ${email}`}
     >
       <SectionIcon name={state === "copied" ? "tick" : "copy"} />
-      <span aria-live="polite">{label}</span>
+      {/* Read out by screen readers, since the icon change is silent. */}
+      <span className="visually-hidden" aria-live="polite">
+        {status}
+      </span>
     </button>
   );
 }

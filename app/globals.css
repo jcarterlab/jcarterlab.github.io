@@ -31,6 +31,11 @@
   --tint-work: var(--accent);
   --tint-blog: var(--accent);
 
+  /* LinkedIn's own blue, for its mark and card edge on the home page's
+     contact cards (its brand rules allow the mark in this blue or one
+     dark colour, never another hue). GitHub's black is our ink. */
+  --brand-linkedin: #0a66c2;
+
   --radius: 15px;
   --shadow-card: 0 24px 50px -30px rgba(60, 40, 20, 0.3);
   /* A card picked up under the pointer (every card): the shadow
@@ -552,6 +557,7 @@ footer.site a:hover { color: var(--ink); }
     padding: 48px 0 72px;
   }
 }
+
 /* The text sits in a wrapper (the logos follow it), so its heading isn't
    the section's first child and needs its top margin taken off here. */
 .about-first > div > :first-child { margin-top: 0; }
@@ -1072,8 +1078,7 @@ footer.site a:hover { color: var(--ink); }
 
 /* Like the sections above, one screen of its own on laptops and
    desktops, with its content centred; the footer's line comes exactly
-   one screen after its divider. My email is the widest card, across the
-   whole width, with GitHub and LinkedIn as two smaller cards below. */
+   one screen after its divider. */
 /* Reached from "Get in touch": on phones and tablets the section stops
    just under the sticky header (69px), so its label and heading aren't
    hidden behind it (laptops: see below). */
@@ -1084,21 +1089,34 @@ footer.site a:hover { color: var(--ink); }
   font-size: clamp(1.2rem, 1.67vw, 1.5rem);
   text-wrap: pretty;
 }
+/* Three equal cards in a row, the full width like the sections above:
+   email, LinkedIn, GitHub. Each has a thick top edge in its own colour
+   (brick, LinkedIn's blue, GitHub's black), which gives the section the
+   colour the others have from their photos and logos; pale cards on
+   pale paper looked flat. (Tried: a wider email card across the top,
+   which looked unbalanced, and the three in a centred triangle.) */
 .contact-links {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 16px;
   margin-top: 40px;
 }
+/* Icon, name and action on the first line; the detail under the name
+   runs on under the action too, so the full address fits on one line
+   in a card a third of the row wide. */
 .contact-card {
-  display: flex;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
   align-items: center;
-  gap: 20px;
-  padding: 24px 28px;
+  gap: 4px 18px;
+  /* 150px tall at laptop width, with the icon, words and action scaled
+     up to match, so the row has some presence at the end of the page. */
+  padding: 37.5px 22px 37.5px 28px;
   /* The same sheet, edge and shadow as the case study and post cards,
      so every card on the site looks and answers the pointer alike. */
   background: var(--surface);
   border: 1px solid var(--line);
+  border-top: 5px solid var(--card-edge, var(--line));
   border-radius: var(--radius);
   box-shadow: var(--shadow-card);
   color: var(--ink);
@@ -1111,6 +1129,9 @@ footer.site a:hover { color: var(--ink); }
      pointer from card to card. */
   transition: box-shadow 200ms var(--motion-easing);
 }
+.contact-email { --card-edge: var(--accent); }
+.contact-linkedin { --card-edge: var(--brand-linkedin); }
+.contact-github { --card-edge: var(--ink); }
 /* All three cards are actions, so all three answer the pointer the same
    way as the case study and post cards: seemingly lifted up and to the
    right by a deeper shadow. A brick border did this for the two links
@@ -1122,52 +1143,68 @@ footer.site a:hover { color: var(--ink); }
 .contact-card:has(:focus-visible) {
   box-shadow: var(--shadow-card-lift);
 }
-.contact-email { grid-column: 1 / -1; padding: 28px 32px; }
-.contact-icon { flex: none; width: 36px; height: 36px; }
-/* The envelope on a brick tile, like the >_ logo: it marks email as the
-   main way to reach me without a loud button. */
+.contact-icon { grid-row: 1 / span 2; width: 40px; height: 40px; }
+/* The envelope in paper on a brick tile, rounded like the >_ logo (a
+   quarter of its width), matching its card's edge (the brand marks
+   bring their own colours). */
 .contact-tile {
   display: grid;
-  flex: none;
   place-items: center;
-  width: 52px;
-  height: 52px;
-  border-radius: 13px;
+  border-radius: 10px;
   background: var(--accent);
   color: var(--on-accent);
 }
-.contact-tile svg { width: 28px; height: 28px; }
-.contact-card-text {
-  display: flex;
-  flex: 1;
-  flex-direction: column;
-  gap: 2px;
-  min-width: 0;
-}
+.contact-tile svg { width: 26px; height: 26px; }
+.contact-card-text { display: contents; }
+.contact-name { grid-column: 2; font-size: 1.45rem; font-weight: 600; }
+.contact-note { grid-column: 2 / 4; color: var(--ink-soft); font-size: 1.1rem; }
+.contact-arrow, .copy-email { grid-column: 3; grid-row: 1; }
 .contact-address {
-  color: var(--ink);
-  font-size: clamp(1.2rem, 1.9vw, 1.7rem);
-  font-weight: 600;
   text-decoration: none;
   overflow-wrap: anywhere;
   transition: color var(--quick) var(--motion-easing);
 }
 .contact-address:hover { color: var(--accent); }
-.contact-name { font-size: 1.35rem; font-weight: 600; }
-.contact-note { color: var(--ink-soft); font-size: 1rem; }
 .contact-arrow {
   flex: none;
-  width: 24px;
-  height: 24px;
+  width: 26px;
+  height: 26px;
   color: var(--ink-soft);
   transition: color var(--quick) var(--motion-easing);
 }
 a.contact-card:hover .contact-arrow { color: var(--accent); }
-/* The copy button keeps its width as its word changes. It's the
-   section's one main action, so it's the brick primary button, pairing
-   with the brick envelope tile (quieter versions went unnoticed). */
-.copy-email { flex: none; min-width: 120px; }
-.copy-email svg { width: 18px; height: 18px; }
+/* The copy button: an icon button (44px, a little larger than elsewhere
+   to suit the larger cards) in brick, since
+   copying is the section's main action and a grey one went unnoticed. */
+.copy-email {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: transparent;
+  color: var(--accent);
+  cursor: pointer;
+  transition: border-color var(--quick) var(--motion-easing), color var(--quick) var(--motion-easing);
+}
+/* Pulled in above and below so its 44px don't make the email card's
+   first line taller than the others', which set its address lower than
+   their details. */
+.contact-card .copy-email { margin-block: -12px; }
+.copy-email:hover { border-color: var(--accent); }
+.copy-email.is-copied { border-color: var(--success); color: var(--success); }
+.copy-email svg { width: 22px; height: 22px; }
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
 
 @media (min-width: 861px) {
   .home-section.contact {
@@ -1190,16 +1227,13 @@ a.contact-card:hover .contact-arrow { color: var(--accent); }
 @media (min-width: 861px) and (min-height: 700px) {
   #contact { scroll-margin-top: -100vh; }
 }
-/* Phones: the cards stack, and the copy button goes under the address. */
-@media (max-width: 640px) {
+/* Below laptop width a third of the row is too narrow for the address
+   on one line, so the cards stack, each the full width. */
+@media (max-width: 1150px) {
   .contact-links { grid-template-columns: minmax(0, 1fr); }
-  .contact-card, .contact-email { padding: 20px; gap: 16px; }
-  .contact-email { flex-wrap: wrap; }
-  .contact-email .copy-email { width: 100%; }
-  /* Small enough that the address fits on one line on a 375px phone. */
-  .contact-tile { width: 40px; height: 40px; border-radius: 10px; }
-  .contact-tile svg { width: 22px; height: 22px; }
-  .contact-address { font-size: 1.1rem; }
+}
+@media (max-width: 640px) {
+  .contact-card { padding: 18px 16px 18px 18px; }
 }
 
 /* ---------- Travel photos (bottom of the About page) ---------- */
