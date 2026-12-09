@@ -19,6 +19,12 @@ otherwise.
 - **Case studies don't need a client.** The first is ReceptionWiz, my
   own business, so `client`, `role`, `year`, `outcome` and `cover` are
   all optional (`lib/content/schema.ts`).
+- **A case study's card label** is `client · year` ("My own business ·
+  2026"). Keep `client` to one of three wordings (agreed 2026-12-09):
+  "My own business" (ReceptionWiz), "Personal project" (built out of
+  interest), or the client's name ("Acme Hotels"; for work through
+  Mosaique Creative, "For Acme, via Mosaique Creative"). Free text,
+  not a filter: make it a fixed list only if filtering is wanted later.
 - **Editor:** Tiptap, saved as Markdown with `turndown`, plus a
   Markdown mode. Files the rich editor would damage (footnotes, tables,
   raw HTML) open in Markdown mode only (`richModeProblem`).

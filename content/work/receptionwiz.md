@@ -1,17 +1,16 @@
 ---
 title: ReceptionWiz
 date: 2026-12-02
-summary: "[Placeholder] A knowledge hub for hotel reception desks: a searchable handbook, shift handovers and a pinboard of notices, all in one place."
+summary: "A knowledge hub for reception. It seamlessly integrates an AI-searchable handbook, mailboxes, handover reports, broadcasts and checklists, so nothing gets lost from one shift to the next."
 tags: [saas, nextjs, ai-search]
-draft: true
+draft: false
 cover: /media/receptionwiz-cover.jpg
 client: My own business
 role: Founder, design and development
 year: 2026
-outcome: "[Placeholder] One line on where it is now: pilots, users, results."
 ---
 
-> **Placeholder.** This is an outline for Jack to write over. It's a draft, so it only shows when running the site locally.
+> **Placeholder.** This is an outline for Jack to write over.
 
 ## The problem
 
