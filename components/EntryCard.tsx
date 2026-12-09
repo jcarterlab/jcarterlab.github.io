@@ -3,15 +3,15 @@ import type { Entry } from "@/lib/content/entries";
 import { SECTIONS, formatDate, tagSlug } from "@/lib/content/entries";
 
 // One card for both case studies and posts, configured by the entry's
-// section. A case study can have a cover image beside its text and a
-// big headline figure ("80–90%" / "lower LLM costs"), falling back to
-// its one-line outcome. A post shows its date, reading time and tags.
-// Without a cover the card is text only.
+// section. Either can have a cover image beside its text; without one
+// the card is text only. A case study can have a big headline figure
+// ("80–90%" / "lower LLM costs"), falling back to its one-line outcome.
+// A post shows its date, reading time and tags.
 export default function EntryCard({ entry, headingLevel = 3 }: { entry: Entry; headingLevel?: 2 | 3 }) {
   const href = `${SECTIONS[entry.section].path}${entry.slug}/`;
   const Heading = headingLevel === 2 ? "h2" : "h3";
   const isWork = entry.section === "work";
-  const cover = isWork ? entry.cover : undefined;
+  const cover = entry.cover;
 
   // Case studies are introduced by who they were for and when; posts by
   // when and how long they take to read.

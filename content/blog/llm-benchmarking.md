@@ -2,8 +2,9 @@
 title: What is LLM benchmarking and why should businesses care?
 date: 2026-08-06
 summary: An insight into the burgeoning field of LLM benchmarking and why it matters for performance.
-tags: [insight, benchmarks, evals]
+tags: [explainer, evals]
 draft: false
+cover: /media/llm-benchmarking.jpg
 ---
 
 LLMs are easy to be amazed at. The moment ChatGPT first appeared on the general public's radar in late 2022, many of us were left in awe by its ability to produce a rap in the style of Shakespeare.

@@ -4,6 +4,7 @@ date: 2026-07-15
 summary: An experiment showing that expert personas have a limited impact on LLM reasoning.
 tags: [experiment, evals, prompting]
 draft: false
+cover: /media/expert-personas.jpg
 ---
 
 It has been argued that giving an LLM an expert persona helps the model to tap into its already large knowledge base from pre-training to produce better answers.[^1] It has also been noted that it produces more detailed, longer answers.[^2] But do expert personas actually improve underlying performance when it comes to factual recall and reasoning?

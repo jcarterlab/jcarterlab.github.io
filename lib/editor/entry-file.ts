@@ -18,11 +18,11 @@ export type EntryForm = {
   tags: string[];
   draft: boolean;
   updated: string;
+  cover: string;
   // Case studies only.
   client: string;
   role: string;
   year: string;
-  cover: string;
   outcome: string;
   figure: string;
   figureLabel: string;
@@ -107,11 +107,11 @@ export function frontmatterFor(kind: EditorKind, form: EntryForm): Record<string
     draft: form.draft,
   };
   if (form.updated) data.updated = form.updated;
+  if (form.cover.trim()) data.cover = form.cover.trim();
   if (kind === "work") {
     if (form.client.trim()) data.client = form.client.trim();
     if (form.role.trim()) data.role = form.role.trim();
     if (form.year.trim()) data.year = Number(form.year);
-    if (form.cover.trim()) data.cover = form.cover.trim();
     if (form.outcome.trim()) data.outcome = form.outcome.trim();
     if (form.figure.trim()) data.figure = form.figure.trim();
     if (form.figureLabel.trim()) data.figureLabel = form.figureLabel.trim();

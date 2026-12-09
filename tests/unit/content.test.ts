@@ -72,6 +72,14 @@ describe("parseEntry", () => {
     expect(() => parseEntry("work", "a.md", post(`title: A\ndate: 2026-01-05\nsummary: S\nfigure: 80%`))).toThrow(/give both or neither/);
   });
 
+  it("reads a blog post's cover", () => {
+    const entry = parseEntry("blog", "a.md", post(`title: A
+date: 2026-01-05
+summary: S
+cover: /media/a.jpg`));
+    expect(entry.cover).toBe("/media/a.jpg");
+  });
+
   it("only accepts covers from /media/", () => {
     expect(() => parseEntry("work", "a.md", post(`title: A\ndate: 2026-01-05\nsummary: S\ncover: https://example.com/x.jpg`))).toThrow(/cover/);
   });

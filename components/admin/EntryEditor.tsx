@@ -487,8 +487,27 @@ export default function EntryEditor({
               />
             </Field>
 
+            <Field
+              label="Cover image"
+              help={kind === "work" ? "Shown beside the card's text and at the top of the page." : "Shown beside the card's text."}
+              error={errors.cover}
+            >
+              <div className="cover-picker">
+                {coverPreview && <img src={coverPreview} alt="" />}
+                <label className="button quiet small">
+                  {form.cover ? "Change" : "Choose an image"}
+                  <input type="file" accept={ACCEPTED_IMAGE_TYPES} hidden onChange={(e) => chooseCover(e.target.files?.[0])} />
+                </label>
+                {form.cover && (
+                  <button type="button" className="button quiet small" onClick={() => update("cover", "")}>
+                    Remove
+                  </button>
+                )}
+              </div>
+            </Field>
+
             {kind === "work" && (
-              <details className="editor-more" open={Boolean(form.client || form.role || form.figure || form.cover)}>
+              <details className="editor-more" open={Boolean(form.client || form.role || form.figure)}>
                 <summary>Case study details</summary>
                 <div className="field-row">
                   <Field label="Client" help="Or “My own business”." error={errors.client}>
@@ -517,20 +536,6 @@ export default function EntryEditor({
                     />
                   </Field>
                 </div>
-                <Field label="Cover image" help="Shown beside the card's text and at the top of the page." error={errors.cover}>
-                  <div className="cover-picker">
-                    {coverPreview && <img src={coverPreview} alt="" />}
-                    <label className="button quiet small">
-                      {form.cover ? "Change" : "Choose an image"}
-                      <input type="file" accept={ACCEPTED_IMAGE_TYPES} hidden onChange={(e) => chooseCover(e.target.files?.[0])} />
-                    </label>
-                    {form.cover && (
-                      <button type="button" className="button quiet small" onClick={() => update("cover", "")}>
-                        Remove
-                      </button>
-                    )}
-                  </div>
-                </Field>
               </details>
             )}
 

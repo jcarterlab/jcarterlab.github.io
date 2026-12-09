@@ -33,6 +33,11 @@ const common = {
   tags: z.array(tag).default([]),
   draft: z.boolean().default(false),
   updated: day.optional(),
+  cover: z
+    .string()
+    .trim()
+    .regex(/^\/media\/[^\s]+$/, "must be an image in /media/, e.g. /media/cover.jpg")
+    .optional(),
 };
 
 export const blogSchema = z.object(common).strict();
@@ -45,11 +50,6 @@ export const workSchema = z
     client: z.string().trim().min(1).optional(),
     role: z.string().trim().min(1).optional(),
     year: z.number().int().min(2000).max(2100).optional(),
-    cover: z
-      .string()
-      .trim()
-      .regex(/^\/media\/[^\s]+$/, "must be an image in /media/, e.g. /media/cover.jpg")
-      .optional(),
     outcome: z.string().trim().min(1).optional(),
     // A headline number for the card, e.g. "80–90%" with "lower LLM
     // costs". Short, so it fits large on a phone.

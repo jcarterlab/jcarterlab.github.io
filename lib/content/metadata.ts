@@ -22,7 +22,7 @@ export function entryMetadata(entry: Entry): Metadata {
       modifiedTime: entry.updated ?? entry.date,
       tags: entry.tags,
       // A page's own openGraph replaces the layout's rather than adding
-      // to it, so a post without a cover names the site's picture again.
+      // to it, so a page without one of its own names the site's picture again.
       images: [cover ?? SITE.ogImage],
     },
     // Belt and braces: drafts are never built for the public site, but

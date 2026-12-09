@@ -21,7 +21,7 @@ describe("the feed tag", () => {
 });
 
 describe("the link-preview picture", () => {
-  it("is the site's own for a post without a cover", () => {
+  it("is the site's own for a post", () => {
     const post = getPosts()[0];
     expect(entryMetadata(post).openGraph?.images).toEqual([SITE.ogImage]);
   });
