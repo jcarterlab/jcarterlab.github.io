@@ -1349,6 +1349,25 @@ a.contact-card:hover .contact-arrow { color: var(--accent); }
      the top of the column. */
   .travel-story > .eyebrow { display: flex; width: fit-content; }
 }
+/* Short windows (760px or less): the story's text, not the photos,
+   makes the section taller than the screen there (by up to 49px at
+   1280 × 680 and 1536 × 730), so the story gets a wider column, which
+   takes its text a line shorter, and the space above and below is
+   halved. Photos about 13% smaller on these screens were preferred to
+   halving the space again, which left the label 9px under the divider
+   (2026-12-09). The centring term follows the split: 0.1622 × 0.75 /
+   1.25 = 9.73%. */
+@media (min-width: 861px) and (max-height: 760px) {
+  .travel { grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr); }
+  .home-section.travel { padding: 16px 0; }
+  .travel-story {
+    margin-bottom: calc(
+      min(9.73%, 14.7svh - 23.4px) + 8.75px
+      + 0.8rem * 1.6 + 12px + clamp(1.8rem, 3.2vw, 2.5rem) * 0.2184
+      - clamp(1.2rem, 1.67vw, 1.5rem) * 0.425
+    );
+  }
+}
 /* The same space under the heading as "What I do" (0.6em, 24px at
    laptop width). */
 .travel-story h2 { margin-bottom: 0.6em; }
