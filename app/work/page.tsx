@@ -24,7 +24,7 @@ export default function WorkIndex() {
             says plainly what a case study holds, and that these go deeper
             than the blog's short notes. */}
         <h1>Behind the build</h1>
-        <p className="lead">Deep dives into real projects, from the problem to the result.</p>
+        <p className="lead">Deep dives into real projects, from the problem to the solution.</p>
       </header>
       {studies.length > 0 ? (
         <ul className="entry-list">
