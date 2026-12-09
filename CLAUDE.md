@@ -66,7 +66,7 @@ otherwise.
   `about.md`, labelled "Experience") fills a screen of its own on
   laptops and desktops; then "My journey" (`travel.md`,
   labelled "Background"), also one screen: the story and the
-  photo mosaic side by side, the story a little wider (1.1425fr / 0.8575fr,
+  photo mosaic side by side, the story a little wider (1.1254fr / 0.8746fr,
   so the section fits a ~720px-tall window), the left
   column of photos (top of its first photo to bottom of its last)
   centred on the heading and text (capitals to last baseline), not the

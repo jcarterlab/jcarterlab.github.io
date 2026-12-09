@@ -1289,7 +1289,7 @@ a.contact-card:hover .contact-arrow { color: var(--accent); }
      makes the photos shorter, so the two end close together and the
      section fits a laptop browser window (about 780px tall) with room
      to spare, as airy as "What I do". */
-  grid-template-columns: minmax(0, 1.1425fr) minmax(0, 0.8575fr);
+  grid-template-columns: minmax(0, 1.1254fr) minmax(0, 0.8746fr);
   gap: 32px 56px;
   /* The story (label to last line) and the photos are centred on each
      other, so the photos run as far above the label as below the text.
@@ -1320,7 +1320,7 @@ a.contact-card:hover .contact-arrow { color: var(--accent); }
      made of:
      - how far the middle photo column runs past the left one: a
        percentage margin is a share of the story column's width, and
-       the overhang grows with it, measured at 12.18% + 8.75px for the
+       the overhang grows with it, measured at 12.61% + 8.75px for the
        current photos (re-measure if the photos change);
      - what's above the capitals (the label's line, its 12px margin and
        0.2184 of the heading's size in Fraunces), less what's below the
@@ -1328,7 +1328,7 @@ a.contact-card:hover .contact-arrow { color: var(--accent); }
        line height), so the centre falls on the visible text. */
   .travel-story {
     margin-bottom: calc(
-      min(12.18%, 14.7svh - 23.4px) + 8.75px
+      min(12.61%, 14.7svh - 23.4px) + 8.75px
       + 0.8rem * 1.6 + 12px + clamp(1.8rem, 3.2vw, 2.5rem) * 0.2184
       - clamp(1.2rem, 1.67vw, 1.5rem) * 0.425
     );
