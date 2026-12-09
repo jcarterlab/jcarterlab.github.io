@@ -48,7 +48,8 @@ otherwise.
   empty on wide screens.)
 - **Card:** option 2: cover image beside the text, filling the card's
   left side (stacked on phones), with the case study's `figure` large in
-  the brick accent. Posts use the same card, text only.
+  the brick accent. Posts use the same card, with an optional cover
+  (since 2026-12-08; on the card only, not at the top of the post).
 - **Logo:** a `>_` command-line prompt in paper on a brick rounded
   square (the "Get in touch" colours), beside my name in the header
   (`components/LogoMark.tsx`) and as the favicon (`app/icon.svg`, plus
@@ -92,14 +93,19 @@ otherwise.
   Case studies and Blog (added 2026-12-06, so the section isn't thin),
   all 140px tall at laptop width (a centred triangle was tried and not
   wanted), stacked full width below 1150px. Each has a thick top edge
-  in its own colour: Email green (`--success`, the hero's "Open to
-  freelance work" green: email is the preferred way in), LinkedIn's
-  blue (`--brand-linkedin`), GitHub's black (ink), and brick for Case
-  studies and Blog, the site's own pages, so each row is grouped by
-  what it's for (quieter or grey bottom cards were tried). Each mark is
+  in its own colour: Email brick, as the hero's "Get in touch" (green,
+  teal, plum, saffron and more were tried 2026-12-08/09), LinkedIn's
+  blue (`--brand-linkedin`) and GitHub's black (ink). Case studies and
+  Blog, the site's own pages, have no coloured edge and a clay tile
+  (`--surface-2`) with a brick icon (option B of 2026-12-09), so brick
+  isn't across both rows. The rows are told apart by a
+  label between them, "Or see what I've done first" in soft grey
+  between two faint lines (option 2 of 2026-12-09), not by colour
+  (quieter or grey bottom cards were tried); the intro is "Tell me what
+  you're working on and let's see how I can help." Each mark is
   in its card's colour (`components/BrandMark.tsx`; Email's is a paper
-  envelope on a green tile, not Gmail's logo; the bottom two have their
-  section icons on brick tiles and an arrow pointing along, as they stay
+  envelope on a brick tile, not Gmail's logo; the bottom two have their
+  section icons in brick on clay tiles and an arrow pointing along, as they stay
   on the site); pale cards alone looked flat
   after the colourful sections above. Name on the first line, detail
   under it (the address, my name, my handle). The address opens a mail
@@ -188,12 +194,12 @@ summary: "…"            # one or two sentences, used on cards and in <meta>
 tags: [react, research]
 draft: false            # drafts are built only in development
 updated: 2026-12-10     # optional
+cover: /media/….jpg     # optional, shown on the card
 
 # case studies only, all optional
 client: "…"             # or "My own business" / "Personal project"
 role: "…"
 year: 2026
-cover: /media/….jpg
 outcome: "…"            # one line, shown on the card if there's no figure
 figure: "80–90%"        # a big headline number on the card (≤12 chars)
 figureLabel: "…"        # what it means (≤40 chars); both or neither
@@ -282,7 +288,7 @@ hex values in rules.
   --row-band: color-mix(in srgb, var(--ink) 3%, transparent); /* also the menu's current page */
 
   --alert: #b3261e;       /* errors, destructive actions */
-  --success: #316b4c;     /* "Saved", the hero's status, the Email card */
+  --success: #316b4c;     /* "Saved", the hero's status */
   --dim: 31 28 24;        /* behind pop-ups: rgb(var(--dim) / 0.5) */
 
   /* Each section's colour for its icon, eyebrow and tag chips: all

@@ -110,13 +110,10 @@ export default function HomePage() {
           Contact
         </p>
         <h2 id="contact-title">Let&apos;s Talk</h2>
-        {/* Names both rows: the top one to get in touch, the bottom
-            one (Case studies, Blog) for whoever wants to see more first,
-            so the bottom cards don't read as more ways to contact me. */}
-        <p className="contact-text">Tell me what you&apos;re working on, or see what I&apos;ve done first.</p>
+        <p className="contact-text">Tell me what you&apos;re working on and let&apos;s see how I can help.</p>
         <div className="contact-links">
           <div className="contact-card contact-email">
-            {/* On a green tile, so it's as solid as LinkedIn's
+            {/* On a brick tile, so it's as solid as LinkedIn's
                 square and GitHub's mark beside it, and unlike the thin
                 envelope on the label above. Not Gmail's logo: the card
                 means "email me", not "a Gmail account". */}
@@ -151,8 +148,11 @@ export default function HomePage() {
             <SectionIcon name="external" className="contact-arrow" />
           </a>
           {/* A second, centred row: for whoever wants to see more before
-              getting in touch. On brick tiles, the site's colour, with an arrow
-              that points along rather than out, as they stay on the site. */}
+              getting in touch, named by the label above it so the cards
+              don't read as more ways to contact me. Brick icons on clay
+              tiles, with an arrow that points along rather than out, as
+              they stay on the site. */}
+          <p className="contact-split">Or see what I&apos;ve done first</p>
           <Link className="contact-card contact-more" href="/work/">
             <span className="contact-icon contact-tile">
               <SectionIcon name="work" />
