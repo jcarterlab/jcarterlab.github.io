@@ -11,6 +11,7 @@ export default function ArticlePage({ entry }: { entry: Entry }) {
   const section = SECTIONS[entry.section];
   const html = markdownToHtml(entry.body);
   const url = absoluteUrl(`${section.path}${entry.slug}/`);
+  const pageImage = entry.section === "work" ? entry.pageImage ?? entry.cover : undefined;
 
   return (
     <article className="wrap">
@@ -22,7 +23,7 @@ export default function ArticlePage({ entry }: { entry: Entry }) {
           datePublished: entry.date,
           dateModified: entry.updated ?? entry.date,
           url,
-          ...(entry.section === "work" && entry.cover ? { image: absoluteUrl(entry.cover) } : {}),
+          ...(pageImage ? { image: absoluteUrl(pageImage) } : {}),
           author: { "@type": "Person", name: SITE.name, url: SITE.url },
         }}
       />
@@ -43,41 +44,14 @@ export default function ArticlePage({ entry }: { entry: Entry }) {
           <span>{entry.readingMinutes} min read</span>
           {entry.draft && <span>Draft: only visible locally</span>}
         </p>
-
-        {entry.section === "work" && (entry.client || entry.role || entry.year || entry.outcome) && (
-          <dl className="facts">
-            {entry.client && (
-              <div>
-                <dt>Client</dt>
-                <dd>{entry.client}</dd>
-              </div>
-            )}
-            {entry.role && (
-              <div>
-                <dt>Role</dt>
-                <dd>{entry.role}</dd>
-              </div>
-            )}
-            {entry.year && (
-              <div>
-                <dt>Year</dt>
-                <dd>{entry.year}</dd>
-              </div>
-            )}
-            {entry.outcome && (
-              <div>
-                <dt>Outcome</dt>
-                <dd>{entry.outcome}</dd>
-              </div>
-            )}
-          </dl>
-        )}
+        {/* No client / role / year row under the title (removed
+            2026-12-13, not wanted): the card already says who and when. */}
       </header>
 
-      {entry.section === "work" && entry.cover && (
+      {pageImage && (
         <figure className="cover">
           {/* Decorative: the title above already says what it is. */}
-          <img src={entry.cover} alt="" />
+          <img src={pageImage} alt="" />
         </figure>
       )}
 

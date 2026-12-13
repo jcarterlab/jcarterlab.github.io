@@ -83,6 +83,16 @@ cover: /media/a.jpg`));
   it("only accepts covers from /media/", () => {
     expect(() => parseEntry("work", "a.md", post(`title: A\ndate: 2026-01-05\nsummary: S\ncover: https://example.com/x.jpg`))).toThrow(/cover/);
   });
+
+  it("reads a case study's page image, from /media/ only", () => {
+    const entry = parseEntry("work", "a.md", post(`title: A\ndate: 2026-01-05\nsummary: S\npageImage: /media/a-page.jpg`));
+    expect(entry.pageImage).toBe("/media/a-page.jpg");
+    expect(() => parseEntry("work", "a.md", post(`title: A\ndate: 2026-01-05\nsummary: S\npageImage: https://example.com/x.jpg`))).toThrow(/pageImage/);
+  });
+
+  it("rejects a page image on a blog post", () => {
+    expect(() => parseEntry("blog", "a.md", post(`title: A\ndate: 2026-01-05\nsummary: S\npageImage: /media/a.jpg`))).toThrow(/unknown field: pageImage/);
+  });
 });
 
 describe("slugFromFileName", () => {

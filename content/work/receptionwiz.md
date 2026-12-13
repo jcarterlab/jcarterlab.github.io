@@ -5,12 +5,11 @@ summary: "A knowledge hub for reception. It seamlessly integrates an AI-searchab
 tags: [saas, nextjs, ai-search]
 draft: false
 cover: /media/receptionwiz-cover.jpg
+pageImage: /media/receptionwiz-page.jpg
 client: My own business
 role: Founder, design and development
 year: 2026
 ---
-
-> **Placeholder.** This is an outline for Jack to write over.
 
 ## The problem
 

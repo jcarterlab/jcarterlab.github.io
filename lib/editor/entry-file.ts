@@ -20,6 +20,8 @@ export type EntryForm = {
   updated: string;
   cover: string;
   // Case studies only.
+  // Not in the form yet: kept so a save doesn't drop it.
+  pageImage: string;
   client: string;
   role: string;
   year: string;
@@ -45,6 +47,7 @@ export function emptyForm(): EntryForm {
     // public by accident; publishing is a deliberate untick.
     draft: true,
     updated: "",
+    pageImage: "",
     client: "",
     role: "",
     year: "",
@@ -83,6 +86,7 @@ export function parseEntryFile(text: string): { form: EntryForm; body: string } 
       tags: Array.isArray(data.tags) ? data.tags.map(asText).filter(Boolean) : [],
       draft: data.draft === true,
       updated: asText(data.updated),
+      pageImage: asText(data.pageImage),
       client: asText(data.client),
       role: asText(data.role),
       year: asText(data.year),
@@ -109,6 +113,7 @@ export function frontmatterFor(kind: EditorKind, form: EntryForm): Record<string
   if (form.updated) data.updated = form.updated;
   if (form.cover.trim()) data.cover = form.cover.trim();
   if (kind === "work") {
+    if (form.pageImage.trim()) data.pageImage = form.pageImage.trim();
     if (form.client.trim()) data.client = form.client.trim();
     if (form.role.trim()) data.role = form.role.trim();
     if (form.year.trim()) data.year = Number(form.year);

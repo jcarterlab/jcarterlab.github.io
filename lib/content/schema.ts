@@ -47,6 +47,14 @@ export const blogSchema = z.object(common).strict();
 export const workSchema = z
   .object({
     ...common,
+    // A larger picture for the top of the case study's own page, when
+    // the card's cover is cropped too tightly to fill the page's width.
+    // Without one the page shows the cover.
+    pageImage: z
+      .string()
+      .trim()
+      .regex(/^\/media\/[^\s]+$/, "must be an image in /media/, e.g. /media/page.jpg")
+      .optional(),
     client: z.string().trim().min(1).optional(),
     role: z.string().trim().min(1).optional(),
     year: z.number().int().min(2000).max(2100).optional(),

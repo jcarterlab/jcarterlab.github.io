@@ -56,7 +56,10 @@
 
   --page-max: 1200px;
   --gutter: 56px;
-  --measure: 68ch;
+  /* Article text runs the full page width, as the About text does, so
+     the site reads the same everywhere (68ch was tried and looked cut
+     short beside full-width covers). */
+  --measure: var(--page-max);
 
   color-scheme: light;
 }
@@ -451,31 +454,36 @@ footer.site a:hover { color: var(--ink); }
 .breadcrumb svg { width: 14px; height: 14px; opacity: 0.6; }
 
 .article-head { padding: 56px 0 32px; max-width: var(--measure); }
+/* The summary runs as wide as the article text under it; at 620px it
+   stopped halfway across, out of line with everything else. */
+.article-head .lead { max-width: none; }
 .article-head .meta { margin-top: 16px; display: flex; flex-wrap: wrap; gap: 6px 16px; }
 
-.facts {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
-  gap: 16px 24px;
-  margin: 28px 0 0;
-}
-.facts dt { color: var(--ink-soft); font-size: 0.8rem; }
-.facts dd { margin: 2px 0 0; font-weight: 500; }
-
+/* Narrower than the text and centred: at the full 1200px the picture
+   filled a laptop screen and felt overwhelming (2026-12-13). Page images
+   are made with a brick border that shows as 12px at this width. */
 .cover {
-  margin: 0 0 40px;
+  max-width: 840px;
+  margin: 0 auto 40px;
   border-radius: var(--radius);
   overflow: hidden;
   border: 1px solid var(--line);
 }
 
-.prose { max-width: var(--measure); }
+/* 24px at laptop width rather than 17px: at the full page width a
+   smaller size gave lines of about 150 characters, too long to follow;
+   this keeps them near 100, as on the About page. */
+.prose {
+  max-width: var(--measure);
+  font-size: clamp(1.2rem, 1.67vw, 1.5rem);
+}
 .prose > :first-child { margin-top: 0; }
 .prose p, .prose ul, .prose ol, .prose blockquote, .prose pre, .prose table { margin: 0 0 1.2em; }
-.prose h2 { font-size: 1.4rem; margin: 2em 0 0.6em; }
+/* In em so the headings keep their size relative to the text. */
+.prose h2 { font-size: 1.32em; margin: 2em 0 0.6em; }
 .prose h3 {
   font-family: var(--font-body);
-  font-size: 1.05rem;
+  font-size: 1em;
   font-weight: 600;
   margin: 1.8em 0 0.5em;
 }
@@ -526,16 +534,10 @@ footer.site a:hover { color: var(--ink); }
   padding-top: 64px;
   border-top: 1px solid var(--line-soft);
 }
-/* The About text is what most visitors read first: larger than an
-   article's body (24px at laptop width, the same as the hero's lead, rather than 17px) so it's
-   easy to take in at a glance. It
-   runs the full width of the hero's two columns, so the page reads as
-   one block; the larger size keeps those long lines followable. */
-.home-section.prose {
-  max-width: 1200px;
-  font-size: clamp(1.2rem, 1.67vw, 1.5rem);
-}
-/* Very wide monitors: centred like the hero, so the two line up. */
+/* The About text's width and size come from .prose: the full width of
+   the hero's two columns, so the page reads as one block, at 24px (the
+   hero lead's size) so it's easy to take in at a glance.
+   Very wide monitors: centred like the hero, so the two line up. */
 @media (min-width: 1800px) {
   .home-section.prose { margin-inline: auto; }
 }

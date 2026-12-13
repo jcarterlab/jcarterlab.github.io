@@ -204,6 +204,11 @@ updated: 2026-12-10     # optional
 cover: /media/….jpg     # optional, shown on the card
 
 # case studies only, all optional
+pageImage: /media/….jpg # top of the case study's own page, 840px
+                        # wide and centred, with a brick border that
+                        # shows as 12px (the cover is cropped for the card);
+                        # the cover is used if missing. Not in the
+                        # editor's form yet, but kept on save
 client: "…"             # or "My own business" / "Personal project"
 role: "…"
 year: 2026
@@ -328,7 +333,8 @@ hex values in rules.
     letter-spacing -0.01em; the home hero's is larger,
     `clamp(2.3rem, 4.67vw, 4.2rem)`, with a 1.5rem lead
   - section `h2`: `clamp(1.8rem, 3.2vw, 2.5rem)`, line-height 1.12
-  - article body `h2`: 1.4rem; `h3`: 1.05rem, weight 600, body font
+  - article body `h2`: 1.32em; `h3`: 1em, weight 600, body font (in
+    em, so they scale with the 24px text)
   - big numbers: `clamp(3rem, 4.6vw, 4rem)`, letter-spacing -0.02em,
     in the brick accent
 - `text-wrap: balance` on headings, `text-wrap: pretty` on leads.
@@ -336,7 +342,11 @@ hex values in rules.
   uppercase, letter-spacing 0.08em, in the section's tint, with its
   icon. The only place capitals are used: never put names in capitals.
 - **Lead paragraphs**: 1.15rem, soft grey, max ~620px wide.
-- Article text is never wider than about 68ch.
+- Article text (case studies and posts) is the same as the About
+  text: the full page width (1200px) at 24px at laptop width
+  (`clamp(1.2rem, 1.67vw, 1.5rem)`), about 100 characters a line, so
+  the site reads the same everywhere (agreed 2026-12-13; 68ch at 17px
+  looked cut short).
 - British English, sentence case everywhere ("Case studies", not "Case
   Studies"), except the home page's section headings, which are in
   title case ("What I Do", "My Journey"; chosen 2026-12-03).
