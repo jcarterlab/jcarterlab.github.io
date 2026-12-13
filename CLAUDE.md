@@ -204,7 +204,7 @@ updated: 2026-12-10     # optional
 cover: /media/….jpg     # optional, shown on the card
 
 # case studies only, all optional
-pageImage: /media/….jpg # top of the case study's own page, 840px
+pageImage: /media/….jpg # top of the case study's own page, 861px
                         # wide and centred, with a brick border that
                         # shows as 12px (the cover is cropped for the card);
                         # the cover is used if missing. Not in the

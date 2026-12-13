@@ -463,8 +463,10 @@ footer.site a:hover { color: var(--ink); }
    filled a laptop screen and felt overwhelming (2026-12-13). Page images
    are made with a brick border that shows as 12px at this width. */
 .cover {
-  max-width: 840px;
-  margin: 0 auto 40px;
+  max-width: 861px;
+  /* More room below than above, so the article starts clearly after
+     the picture rather than tucked under it. */
+  margin: 0 auto 80px;
   border-radius: var(--radius);
   overflow: hidden;
   border: 1px solid var(--line);
