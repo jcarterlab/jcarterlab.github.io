@@ -5,7 +5,8 @@
 // belted briefcase and a fork in the road for the home page's
 // Experience and Background labels, and on the contact cards (and the
 // Contact label) an envelope, an arrow for the links that
-// leave the site, one pointing along for those that stay, and the copy and tick marks on the copy button. All on
+// leave the site, one pointing along for those that stay, and the copy and tick marks on the copy button. A
+// calendar and a clock mark an article's date and reading time. All on
 // a 24px grid in the same line style (stroke set in globals.css).
 //
 // Decorative: the text next to an icon always says what it is.
@@ -20,7 +21,9 @@ type IconName =
   | "copy"
   | "tick"
   | "external"
-  | "arrow";
+  | "arrow"
+  | "calendar"
+  | "clock";
 
 const PATHS: Record<IconName, string[]> = {
   // Head and shoulders.
@@ -85,6 +88,14 @@ const PATHS: Record<IconName, string[]> = {
   external: ["M7 17 17 7", "M8.5 7H17v8.5"],
   // An arrow pointing along, for links to other pages of this site.
   arrow: ["M5 12h14", "m13 6 6 6-6 6"],
+  // An article's date and reading time, so that line reads as details
+  // at a glance rather than more of the summary above it.
+  calendar: [
+    "M6 5h12a2.5 2.5 0 0 1 2.5 2.5v10A2.5 2.5 0 0 1 18 20H6a2.5 2.5 0 0 1-2.5-2.5v-10A2.5 2.5 0 0 1 6 5Z",
+    "M3.5 10h17",
+    "M8 3v4M16 3v4",
+  ],
+  clock: ["M3.5 12a8.5 8.5 0 1 0 17 0 8.5 8.5 0 0 0-17 0Z", "M12 7.5V12l3 2"],
 };
 
 export default function SectionIcon({ name, className }: { name: IconName; className?: string }) {

@@ -69,6 +69,16 @@ export function getTravel() {
   return { ...travel, photos };
 }
 
+// The width and height of an image in public/ (a "/media/…" path), or
+// undefined if it's missing or not a JPEG. A case study's page image
+// needs them to size itself to the screen (see .fills-screen in
+// globals.css).
+export function mediaSize(src: string): { width: number; height: number } | undefined {
+  const onDisk = path.join(process.cwd(), "public", src);
+  if (!fs.existsSync(onDisk)) return undefined;
+  return jpegSize(fs.readFileSync(onDisk));
+}
+
 // Where a travel photo's small copy for the mosaic lives: the same
 // name in a thumbs folder beside it (600px wide, made when the photo is
 // added).

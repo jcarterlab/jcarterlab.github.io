@@ -454,14 +454,23 @@ footer.site a:hover { color: var(--ink); }
 .breadcrumb svg { width: 14px; height: 14px; opacity: 0.6; }
 
 .article-head { padding: 56px 0 32px; max-width: var(--measure); }
+/* A little closer to a case study's page image (42px from the date
+   line, not 46px), so the two read as one header; posts, with no
+   image, keep the full gap before their text. */
+.article-head:has(+ .cover-fit) { padding-bottom: 28px; }
 /* The summary runs as wide as the article text under it; at 620px it
    stopped halfway across, out of line with everything else. */
 .article-head .lead { max-width: none; }
-.article-head .meta { margin-top: 16px; display: flex; flex-wrap: wrap; gap: 6px 16px; }
+/* Set apart from the summary by more space and small brick icons: 16px
+   under it, both in grey, they read as one block of text (2026-12-13). */
+.article-head .meta { margin-top: 28px; display: flex; flex-wrap: wrap; gap: 6px 16px; }
+.article-head .meta span { display: inline-flex; align-items: center; gap: 7px; }
+.article-head .meta .section-icon { width: 18px; height: 18px; color: var(--accent); }
 
 /* Narrower than the text and centred: at the full 1200px the picture
    filled a laptop screen and felt overwhelming (2026-12-13). Page images
-   are made with a brick border that shows as 12px at this width. */
+   are made with a brick border that shows as 10px at this width
+   (2px thinner than the card's, chosen 2026-12-13). */
 .cover {
   max-width: 861px;
   /* More room below than above, so the article starts clearly after
@@ -470,6 +479,34 @@ footer.site a:hover { color: var(--ink); }
   border-radius: var(--radius);
   overflow: hidden;
   border: 1px solid var(--line);
+}
+
+/* On laptops and desktops a case study's title, summary, details and
+   page image fill the first screen together, with 40px to spare under
+   the image, as they did at 861px on a 1707 x 930 laptop window
+   (2026-12-13): the image takes whatever height the text leaves, and
+   its width follows from its proportions (--ratio, set from the file
+   at build time). Kept between 560px wide (enough for a 1366 x 768
+   laptop; on shorter screens it pushes past the bottom and the page
+   simply scrolls) and the 1200px of the text, never wider.
+   Capped at 1100px tall like the home page's screens. Phones keep the
+   natural layout. */
+@media (min-width: 861px) {
+  .article-top.fills-screen {
+    display: grid;
+    grid-template-rows: auto minmax(calc(560px / var(--ratio)), 1fr);
+    min-height: min(calc(100svh - 69px - 40px), 1100px);
+    margin-bottom: 80px;
+  }
+  /* Sized by the grid, not its content, so the image inside can be
+     sized from the space it's given (100cqh). */
+  .fills-screen .cover-fit { container-type: size; }
+  .fills-screen .cover {
+    /* Less the figure's 1px border top and bottom, so it fits exactly. */
+    width: clamp(560px, (100cqh - 2px) * var(--ratio), 1200px);
+    max-width: 100cqw;
+    margin: 0 auto;
+  }
 }
 
 /* 24px at laptop width rather than 17px: at the full page width a

@@ -3,7 +3,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { parseTravel } from "@/lib/content/entries";
 import { jpegSize } from "@/lib/content/image-size";
-import { getTravel, thumbFor } from "@/lib/content/files";
+import { getTravel, mediaSize, thumbFor } from "@/lib/content/files";
 
 const file = (frontmatter: string, body = "A story.") => `---\n${frontmatter}\n---\n\n${body}\n`;
 
@@ -55,5 +55,15 @@ describe("travel thumbnails", () => {
   it("exist for every photo, so the mosaic never loads the full ones", () => {
     const travel = getTravel();
     for (const photo of travel!.photos) expect(photo.thumb, photo.src).toBe(thumbFor(photo.src));
+  });
+});
+
+describe("mediaSize", () => {
+  it("reads a page image's size from public/", () => {
+    expect(mediaSize("/media/receptionwiz-page.jpg")).toEqual({ width: 1782, height: 1021 });
+  });
+
+  it("gives up quietly on a missing file", () => {
+    expect(mediaSize("/media/no-such-image.jpg")).toBeUndefined();
   });
 });

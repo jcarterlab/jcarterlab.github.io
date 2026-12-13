@@ -204,9 +204,12 @@ updated: 2026-12-10     # optional
 cover: /media/….jpg     # optional, shown on the card
 
 # case studies only, all optional
-pageImage: /media/….jpg # top of the case study's own page, 861px
-                        # wide and centred, with a brick border that
-                        # shows as 12px (the cover is cropped for the card);
+pageImage: /media/….jpg # top of the case study's own page, centred,
+                        # sized so title, summary, details and image
+                        # fill the first screen with 40px to spare
+                        # (560–1200px wide; phones natural), with a
+                        # brick border made to show as 10px at 861px
+                        # wide (the cover is cropped for the card);
                         # the cover is used if missing. Not in the
                         # editor's form yet, but kept on save
 client: "…"             # or "My own business" / "Personal project"
