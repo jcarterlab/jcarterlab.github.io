@@ -221,6 +221,13 @@ figureLabel: "…"        # what it means (≤40 chars); both or neither
 ```
 
 - The slug is the file name (kebab-case), never stored twice.
+- **Case study sections** (option C, chosen 2026-12-15): the same five
+  steps every time, each heading written for that case study, with
+  the step as a fixed brick label and icon above it. Written as
+  `## The problem: <heading>`; the labels are "The problem", "What I
+  built", "How it works", "Where it is now" and "What I learned"
+  (`lib/rehype-section-labels.ts`). Other headings are left as they
+  are.
 - Reading time is worked out from the text, never typed in.
 - `lib/content/` does all reading, parsing, sorting and filtering;
   pages only call it. Unit-test it (sorting, drafts hidden, tags,

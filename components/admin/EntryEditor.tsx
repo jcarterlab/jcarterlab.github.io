@@ -28,7 +28,7 @@ import {
   toEditorSrc,
 } from "@/lib/editor/media";
 import { htmlToMarkdown, richModeProblem } from "@/lib/editor/rich-text";
-import { markdownToHtml } from "@/lib/markdown";
+import { markdownToEditorHtml } from "@/lib/markdown";
 import { draftStore } from "@/lib/editor/storage";
 import { SITE } from "@/lib/site";
 
@@ -116,7 +116,7 @@ export default function EntryEditor({
   // there, images held for this save from the browser. (Swapped after
   // the HTML is made, as the safe-links step drops blob: addresses.)
   function htmlForEditor(markdown: string) {
-    let html = markdownToHtml(markdownForSave(markdown));
+    let html = markdownToEditorHtml(markdownForSave(markdown));
     for (const [mediaPath, image] of pending.current) html = html.split(`"${mediaPath}"`).join(`"${image.blobUrl}"`);
     return markdownToEditorSrcs(html);
   }

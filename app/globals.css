@@ -520,6 +520,11 @@ footer.site a:hover { color: var(--ink); }
 .prose p, .prose ul, .prose ol, .prose blockquote, .prose pre, .prose table { margin: 0 0 1.2em; }
 /* In em so the headings keep their size relative to the text. */
 .prose h2 { font-size: 1.32em; margin: 2em 0 0.6em; }
+/* A case study step's label above its heading (rehype-section-labels):
+   the pair takes the heading's space above, the label sits 12px over
+   it. */
+.prose .section-head { margin: 2.64em 0 0.79em; }
+.prose .section-head h2 { margin: 0; }
 .prose h3 {
   font-family: var(--font-body);
   font-size: 1em;
