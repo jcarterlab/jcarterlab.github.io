@@ -21,16 +21,19 @@ type Label = { text: string; icon: string[] };
 const LABELS: Label[] = [
   // The first three chosen 2026-12-15 over several rounds of
   // candidates; each had to read clearly at 18px.
-  // A clipboard with "!": an issue on the list to sort out. Drawn
-  // 0.75 units above the grid's middle: its clip is small, so centred
-  // on the grid it looked low beside the label's capitals.
+  // A striped road barrier: something in the way, to be got past,
+  // read the same by business and tech readers (chosen 2026-12-15 over
+  // many rounds; signs with a small "!" got lost at 18px and a gauge
+  // only read clearly to people in tech). The stripes are what make it
+  // a barrier rather than a table. Drawn 1.75 units high, so it sits
+  // centred on the text like the others.
   {
     text: "The problem",
     icon: [
-      "M7 4.25H6a1.5 1.5 0 0 0-1.5 1.5v13A1.5 1.5 0 0 0 6 20.25h12a1.5 1.5 0 0 0 1.5-1.5v-13A1.5 1.5 0 0 0 18 4.25h-1",
-      "M9 2.75h6v3H9Z",
-      "M12 9.25v4.5",
-      "M12 16.75v.01",
+      "M3.5 5.25h17v4.5h-17Z",
+      "M8.5 5.25l-3 4.5M13.5 5.25l-3 4.5M18.5 5.25l-3 4.5",
+      "M6 9.75v8.5M18 9.75v8.5",
+      "M4 18.25h4M16 18.25h4",
     ],
   },
   // A gear: making the thing. Five round lobes rather than square
