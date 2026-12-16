@@ -1,7 +1,7 @@
 ---
 title: ReceptionWiz
 date: 2026-12-02
-summary: "A knowledge hub for reception. It seamlessly integrates an AI-searchable handbook, mailboxes, handover reports, broadcasts and checklists, so nothing gets lost from one shift to the next."
+summary: "A knowledge hub for reception. It integrates AI-searchable mailbox messages, handover reports, broadcast updates and handbook pages with customisable checklists, so nothing gets lost between shifts."
 tags: [saas, nextjs, ai-search]
 draft: false
 cover: /media/receptionwiz-cover.jpg
