@@ -1,7 +1,7 @@
 ---
 title: ReceptionWiz
 date: 2026-12-02
-summary: "A knowledge hub for reception. It integrates AI-searchable mailbox messages, handover reports, broadcast updates and handbook pages with customisable checklists, so nothing gets lost between shifts."
+summary: "A team communication platform for reception that brings together self-resetting checklists and AI-searchable mailbox messages, handover reports, broadcasts and handbook pages, so nothing gets lost between shifts."
 tags: [saas, nextjs, ai-search]
 draft: false
 cover: /media/receptionwiz-cover.jpg
@@ -19,11 +19,13 @@ What goes wrong at a hotel front desk today: know-how lives in people's heads, h
 
 A per-hotel knowledge hub that sits alongside the hotel's PMS rather than replacing it:
 
-- **Handbook:** policies and procedures as pages, searchable with AI.
+- **Handbook:** policies and procedures as pages.
 - **Handover:** shift notes with tasks that can be ticked off.
-- **Pinboard:** notices pinned for a set time.
+- **Broadcast:** notices pinned for a set time.
 - **Checklist:** lists that reset daily, weekly or monthly.
 - **Mailbox:** messages left for one person.
+
+Everything except the checklists can be searched with AI, by asking a question in plain English.
 
 ## How it works: Next.js, FastAPI and AI search, all hosted in London
 
